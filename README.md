@@ -8,7 +8,7 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 
 | Dosya | Oyun |
 |---|---|
-| `src/kosu.js` | Koş Koş: üç şeritli koşu, 6 bölge, 6 karakter, hesap kapıları |
+| `src/kosu.js` | Koş Koş: üç şeritli koşu, 6 bölge, 6 karakter, sürpriz kapıları |
 | `src/tepe.js` | Tepe Tırmanışı: fizikli araba, 4 dünya, 5 araç |
 | `src/tom.js`, `src/tomkedi.js` | Tom Kedi: 4 oda, konuşma tekrarı. Tüylü modelin kendisi `tomkedi.js` |
 | `src/yapboz.js` | Resimli Bulmaca: 6, 12, 24, 40 parça |
@@ -19,14 +19,19 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 ## Ortak parçalar
 
 - `src/motor.js`: çizim, ışık, hava (`HAVA`), efektler, model yükleme (`esya`, `model`, `hayvan`, `karakter`, `coklu`)
-- `src/ana.js`: ana ekran, süre sınırı, ebeveyn paneli, oyun listesi (`OY`, `MOD`)
+- `src/ana.js`: ana ekran, süre sınırı, ebeveyn paneli
+- `src/oyunlar.js`: oyun listesi ve grupları
 - `src/soru.js`: işlem soruları, seviye 1-10, başarıya göre kendini ayarlar
 - `src/kayit.js`: kayıt yalnız cihazda (`localStorage`). `L('Türkçe','Almanca')` iki dilli yazı
 - `src/ses.js`: efektler, müzik, telefonun okuma sesi
 
 ## Yeni oyun eklemek
 
-`src/` içine `baslat()` ve `bitir()` dışa açan bir dosya koy, `ana.js` içindeki `OY` ve `MOD` listelerine ekle, kapağını `img/k-<ad>.webp` olarak koy.
+1. `src/<id>.js`: `baslat()` ve `bitir()` dışa açar. Hazır parçalar `motor.js`, `ui.js`, `ses.js` içinde; soruluk turlar için `sinif.js`.
+2. `img/k-<id>.webp`: oyunun içinden kapak resmi.
+3. `src/oyunlar.js`: listeye bir satır, `grup` alanı `eglence` ya da `ogren`.
+
+Süre sınırı, yıldızlar, geri düğmesi ve çevrimdışı çalışma kendiliğinden gelir. Eğlence oyunlarına işlem konmaz.
 
 ## Araçlar
 
