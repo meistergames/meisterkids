@@ -1,6 +1,6 @@
 # Meister Kids
 
-6-10 yaş için reklamsız oyun uygulaması. Satın alma, takip ve dış bağlantı yok; ilk açılıştan sonra internetsiz çalışır (Turbino hariç).
+6-10 yaş için reklamsız oyun uygulaması. Satın alma, takip ve dış bağlantı yok; ilk açılıştan sonra internetsiz çalışır.
 
 Oynama linki: https://meistergames.github.io/meisterkids/
 
@@ -14,7 +14,10 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 | `src/yapboz.js` | Resimli Bulmaca: 6, 12, 24, 40 parça |
 | `src/say.js`, `src/tren.js`, `src/balon.js` | Sayı oyunları, soruluk tur iskeleti `src/sinif.js` |
 | `src/hafiza.js` | Eşini Bul |
-| `src/turbino.js` | Turbino'yu içinde açar, çevrimiçi yarış gizli |
+| `src/arena.js` | Kartopu Arenası: 3'e 3 takım oyunu, 6 kahraman, 3 alan. Zorluk kazandıkça artar, kaybettikçe azalır |
+| `src/lokanta.js` | Minik Lokanta: siparişi sırayla hazırlama, 10 gün |
+| `src/raf.js` | Rafları Diz: ayıklama bulmacası, sonsuz bölüm, her bölüm çözülebilir |
+| `src/turbino.js`, `turbino/` | Turbino'nun kolay ve internetsiz çocuk sürümü |
 
 ## Ortak parçalar
 
@@ -36,6 +39,7 @@ Süre sınırı, yıldızlar, geri düğmesi ve çevrimdışı çalışma kendil
 ## Araçlar
 
 - `tools/paketle.mjs`: model paketlerinden kullanılanları seçip `mdl/` içine toplar
+- `tools/turbino_al.py <turbino klasörü>`: Turbino'dan çocuk sürümünü üretir. `turbino/` elle düzenlenmez
 - `tools/tom_heykel.py`: Tom'un modelini üretir (`mdl/tom.bin`)
 
 Yerelde denemek için `python3 -m http.server`. Lisanslar: `LISANSLAR.md`.

@@ -6,7 +6,7 @@ const ik={};export const ikon=(y,o)=>ik[y+(o?JSON.stringify(o):'')]??=foto(y,o).
 export const IK={yildiz:()=>ikon('parkur/star_yellow',{don:-.25}),altin:()=>ikon('arac/coin',{don:-.4}),kalp:()=>ikon('parkur/heart_red',{don:-.3}),simsek:()=>ikon('parkur/power_yellow',{don:-.3}),elmas:()=>ikon('parkur/diamond_blue')};
 export const img=(k,c='ik')=>`<img class="${c}" src="${IK[k]?IK[k]():ikon(k)}" alt="" draggable="false">`;
 export const tikla=(e,f)=>{e.addEventListener('click',v=>{v.stopPropagation();Ses.sesAc();Ses.cal('tik',{v:.5});f(v)});return e};
-export function yuzen(s,x=innerWidth/2,y=innerHeight*.35,c=''){const e=el(`<div class="yuzen ${c}" style="left:${x}px;top:${y}px">${s}</div>`);setTimeout(()=>e.remove(),1300)}
+export function yuzen(s,x=innerWidth/2,y=innerHeight*.35,c=''){if(x===innerWidth/2)kat.querySelectorAll('.yuzen.orta').forEach(q=>q.remove());const e=el(`<div class="yuzen ${c} ${x===innerWidth/2?'orta':''}" style="left:${x}px;top:${y}px">${s}</div>`);setTimeout(()=>e.remove(),1300)}
 export function konfeti(){const k=el('<div class="konf"></div>');for(let i=0;i<46;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 58%);animation-delay:${Math.random()*.5}s;animation-duration:${1.6+Math.random()*1.4}s;--d:${Math.random()*200-100}px`;k.append(p)}setTimeout(()=>k.remove(),3600)}
 /* oyun sonu. satir: [[ikon,yazı,değer]] */
 export function sonuc({baslik,alt='',satir=[],yildiz=0,tekrar,tekrarYazi,iyi=true,ek=[]}){if(yildiz)yildizVer(yildiz);iyi&&(Ses.zafer(),konfeti());Ses.soyle(baslik);

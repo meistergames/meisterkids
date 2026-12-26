@@ -8,6 +8,9 @@
 | Sofia ve Robo (Gobot) karakterleri | GDQuest, github.com/gdquest-demos/godot-4-3D-Characters | CC BY 4.0, dosyalar küçültüldü |
 | Çim, ahşap, taş, duvar dokuları | Poly Haven (polyhaven.com) | CC0 |
 | 3D motor | three.js | MIT |
+| Turbino'daki eşya modelleri ve dokular | Poly Haven (polyhaven.com) | CC0 |
+| Model çözücü | meshoptimizer | MIT |
+| Yazı tipi | Saira Condensed, Omnibus-Type | SIL OFL 1.1 |
 | Yazı tipi | Baloo 2, Ek Type | SIL OFL 1.1 |
 | Tom kedi | Bu proje için modellendi (`tools/tom_heykel.py`) | Meister Games |
 | Bulmaca resimleri | Sakar Tayfa kitabı | Meister Games |
