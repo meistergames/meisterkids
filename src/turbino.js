@@ -1,0 +1,5 @@
+/* ---------- TURBINO: kendi araba yarışımız. Çevrimiçi yarış çocuk uygulamasında kapalı ---------- */
+import {el} from './ui.js';import * as Ses from './ses.js';import {dongu} from './motor.js';
+export async function baslat(){Ses.muzik(null);dongu(null);const u='../turbino/index.html',r=await fetch(u,{method:'GET',cache:'no-cache'});if(!r.ok)throw Error('turbino yok');const c=el(`<iframe class="cerceve" src="${u}" title="Turbino" allow="autoplay;fullscreen"></iframe>`);
+ await new Promise(ok=>{c.onload=ok;setTimeout(ok,15000)});try{const d=c.contentDocument,s=d.createElement('style');s.textContent='#net,#oda{display:none!important}#quit{top:70px!important}#snd{top:120px!important}#gb2{display:none!important}#menu h1{margin-left:60px}#pos,#lap{margin-left:62px}';d.head.append(s);const kolay=d.querySelector('#diff button');let n=0;const z=setInterval(()=>{if(++n>40||!c.isConnected)return clearInterval(z);if(!d.querySelector('#menu')?.hidden){kolay?.click();clearInterval(z)}},400)}catch(e){console.warn(e)}c.contentWindow?.focus()}
+export function bitir(){}
