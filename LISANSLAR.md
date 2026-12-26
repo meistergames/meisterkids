@@ -12,6 +12,8 @@
 | Vazo, kadeh, anahtar, kazma (Fantasy Props) | Quaternius (quaternius.com) | CC0 |
 | Dinozor iskeletleri, ammonit, balık fosili, mamut, yumurtalar | Bu proje için modellendi (`tools/fosil_heykel.py`) | Meister Games |
 | Satranç taşları ("A Beautiful Game", biçimi sadeleştirildi, dokusu ve gözleri bu projenin) | © 2020 ASWF, MaterialX Project; glTF: Khronos Group / Ed Mackey (github.com/KhronosGroup/glTF-Sample-Assets) | CC BY 4.0 |
+| Moda bebeğinin kolları, bacakları ve kıyafet yüzeyi (`tools/bebek_uret.py` ile sadeleştirildi) | MakeHuman Community (temel ağ) | CC0 |
+| Bebeğin başı, yüzü, saçları, kıyafetleri, takıları | Bu proje için üretildi (`src/bebek_*.js`) | Meister Games |
 | 3D motor | three.js | MIT |
 | Düğme simgeleri | Phosphor Icons (phosphoricons.com) | MIT |
 | Turbino'daki eşya modelleri ve dokular | Poly Haven (polyhaven.com) | CC0 |

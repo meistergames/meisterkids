@@ -1,5 +1,5 @@
 /* ---------- KAYIT: yalnız bu cihazda durur, hiçbir yere gönderilmez ---------- */
-const bos=()=>({ad:'',av:'fox',yas:7,yildiz:0,acik:{},sec:{},rekor:{},sev:{},gun:'',sn:0,oyun:{},yapboz:{},bul:{},yeniBul:0,satranc:{},tom:{ac:80,uyku:90,temiz:85,mutlu:80,t:Date.now()}});
+const bos=()=>({ad:'',av:'fox',yas:7,yildiz:0,acik:{},sec:{},rekor:{},sev:{},gun:'',sn:0,oyun:{},yapboz:{},bul:{},yeniBul:0,satranc:{},bebek:null,foto:[],tom:{ac:80,uyku:90,temiz:85,mutlu:80,t:Date.now()}});
 let d;try{d=JSON.parse(localStorage.meisterkids||'null')}catch{}
 export const kayit=Object.assign({cocuk:[],su:0,ses:true,muzik:true,anlat:true,dil:'tr',kalite:0,pin:'',sinir:30},d||{});
 kayit.cocuk=kayit.cocuk.map(c=>({...bos(),...c}));
