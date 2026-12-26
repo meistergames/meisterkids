@@ -12,6 +12,7 @@ export const OYUN=[
  {id:'raf',grup:'eglence',ad:L('Raf Diz','Sortieren'),h:'orman',r:['#a0fff0','#12908a'],y:['#b0fff0','#22c8b0']},
  {id:'hafiza',grup:'eglence',ad:L('Eşini Bul','Memory'),h:'gece',r:['#c9a8ff','#4a1fb0'],y:['#e8c8ff','#a45cff']},
  {id:'turbino',grup:'eglence',ad:'Turbino',h:'aksam',r:['#ffc060','#d1311a'],y:['#fff36b','#ff4a1e']},
+ {id:'satranc',grup:'ogren',ad:L('Satranç','Schach'),h:'orman',r:['#ffe07a','#7a3a1a'],y:['#fff06b','#ff9d1e']},
  {id:'say',grup:'ogren',ad:L('Say Say','Zähl mit'),h:'gunduz',r:['#c8ff8a','#2a9adf'],y:['#d8ff6e','#4fd32a']},
  {id:'tren',grup:'ogren',ad:L('Sayı Treni','Zahlenzug'),h:'kar',r:['#ff9a8a','#c0233a'],y:['#ffd0c8','#ff4a4a']},
  {id:'balon',grup:'ogren',ad:L('Balon','Ballons'),h:'gunduz',r:['#ffa8c8','#6a3ae0'],y:['#ffc0dc','#ff5a9a']},

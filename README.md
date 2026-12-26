@@ -13,6 +13,7 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 | `src/tom.js`, `src/tomkedi.js` | Tom Kedi: 5 oda (salon, mutfak, banyo, bahçe, yatak), konuşma tekrarı. Tüylü modelin kendisi `tomkedi.js` |
 | `src/yapboz.js` | Resimli Bulmaca: 6, 12, 24, 40 parça |
 | `src/say.js`, `src/tren.js`, `src/balon.js` | Sayı oyunları, soruluk tur iskeleti `src/sinif.js` |
+| `src/satranc.js`, `satranc_tas.js`, `satranc_kural.js`, `satranc_veri.js` | Satranç: ekran, taşlar, kurallar + yapay zekâ, bulmacalar (`tools/satranc_uret.mjs` üretir ve doğrular). Anlatım her dilde Almanca |
 | `src/hafiza.js` | Eşini Bul |
 | `src/arena.js` | Kartopu Arenası: 3'e 3 takım oyunu, 6 kahraman, 3 alan. Zorluk kazandıkça artar, kaybettikçe azalır |
 | `src/lokanta.js` | Minik Lokanta: siparişi sırayla hazırlama, 10 gün |
