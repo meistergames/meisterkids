@@ -7,6 +7,10 @@
 | Kayma sesi | Landeplage | CC0 |
 | Sofia ve Robo (Gobot) karakterleri | GDQuest, github.com/gdquest-demos/godot-4-3D-Characters | CC BY 4.0, dosyalar küçültüldü |
 | Çim, ahşap, taş, duvar, fayans dokuları, lastik ördek | Poly Haven (polyhaven.com) | CC0 |
+| Tepe Yolu arabaları (Car Kit, Toy Car Kit), top, gemi enkazı, uzay mekiği, uzaylı, meteor | Kenney (kenney.nl) | CC0 |
+| Külçe, mücevher, sandık, kalkan, kemik (Resource Bits, Dungeon, Halloween) | KayKit, Kay Lousberg | CC0 |
+| Vazo, kadeh, anahtar, kazma (Fantasy Props) | Quaternius (quaternius.com) | CC0 |
+| Dinozor iskeletleri, ammonit, balık fosili, mamut, yumurtalar | Bu proje için modellendi (`tools/fosil_heykel.py`) | Meister Games |
 | 3D motor | three.js | MIT |
 | Düğme simgeleri | Phosphor Icons (phosphoricons.com) | MIT |
 | Turbino'daki eşya modelleri ve dokular | Poly Haven (polyhaven.com) | CC0 |

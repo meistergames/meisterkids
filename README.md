@@ -51,6 +51,7 @@ Süre sınırı, yıldızlar, geri düğmesi ve çevrimdışı çalışma kendil
 
 - `tools/paketle.mjs`: model paketlerinden kullanılanları seçip `mdl/` içine toplar
 - `tools/turbino_al.py <turbino klasörü>`: Turbino'dan çocuk sürümünü üretir, görünüşü `tools/turbino_stil.css`. `turbino/` elle düzenlenmez
+- `tools/fosil_heykel.py`: toprak altındaki fosilleri üretir, `paketle.mjs` bunları `mdl/kazi.glb` içine koyar. Yeni araba `src/tepe.js` içindeki `ARA`, yeni gömü `GOM` listesine tek satırla eklenir
 - `tools/tom_heykel.py`: Tom'un modelini üretir (`mdl/tom.bin`)
 
 Yerelde denemek için `python3 -m http.server`. Lisanslar: `LISANSLAR.md`.

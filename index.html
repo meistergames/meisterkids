@@ -5,7 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; media-src 'self' blob: data:; frame-src 'self'; worker-src 'self' blob:">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/ikon-192.png"><link rel="apple-touch-icon" href="img/ikon-180.png"><link rel="stylesheet" href="src/stil.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/loaders/":"./lib/","three/addons/utils/":"./lib/","three/addons/environments/":"./lib/","three/addons/geometries/":"./lib/"}}</script>
-</head><body>
+<script>/* iPhone ana ekran uygulaması yüksekliği durum çubuğu kadar eksik bildirir: gerçek ekran boyunu kullan */
+(()=>{const d=Object.getOwnPropertyDescriptor(window,'innerHeight'),h0=()=>d&&d.get?d.get.call(window):document.documentElement.clientHeight,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,
+boy=()=>{const h=h0();if(!ios||!(navigator.standalone||matchMedia('(display-mode:standalone)').matches))return h;const a=screen.width,b=screen.height,t=innerWidth>h?Math.min(a,b):Math.max(a,b);return t>h&&t-h<110?t:h},
+yaz=()=>document.documentElement.style.setProperty('--ek',boy()+'px');try{Object.defineProperty(window,'innerHeight',{configurable:true,get:boy})}catch{}yaz();addEventListener('resize',yaz);addEventListener('orientationchange',()=>setTimeout(()=>dispatchEvent(new Event('resize')),350))})()</script></head><body>
 <canvas id="c"></canvas><div id="oyun"></div><div id="ev" hidden></div><button id="geri" class="yb" hidden aria-label="Geri"></button>
 <div id="yukle"><img src="img/ikon-512.png" alt=""></div>
 <script type="module" src="src/ana.js"></script></body></html>

@@ -42,7 +42,7 @@ export const model=(y,s=1)=>{const g=bul(y).clone(true);g.position.set(0,0,0);co
 /* tek parça geometri: çok sayıda çizilen eşyalar için */
 export function tek(y){if(parca[y])return parca[y];const g=bul(y),inv=g.matrixWorld.clone().invert(),by=new Map();
  g.traverse(o=>{if(!o.isMesh)return;let q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone(),n=new T.BufferGeometry();
-  for(const k of['position','normal','uv']){const a=q.attributes[k];if(!a)continue;const f=new Float32Array(a.count*a.itemSize);for(let i=0;i<a.count;i++)for(let c=0;c<a.itemSize;c++)f[i*a.itemSize+c]=a.getComponent(i,c);n.setAttribute(k,new T.BufferAttribute(f,a.itemSize))}
+  for(const k of['position','normal','uv',...(o.material.vertexColors?['color']:[])]){const a=q.attributes[k];if(!a)continue;const f=new Float32Array(a.count*a.itemSize);for(let i=0;i<a.count;i++)for(let c=0;c<a.itemSize;c++)f[i*a.itemSize+c]=a.getComponent(i,c);n.setAttribute(k,new T.BufferAttribute(f,a.itemSize))}
   n.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));by.has(o.material)?by.get(o.material).push(n):by.set(o.material,[n])});
  const ge=[],ma=[];for(const[m,l]of by){ge.push(l.length>1?mergeGeometries(l):l[0]);ma.push(m)}
  const geo=ge.length>1?mergeGeometries(ge,true):ge[0];geo.computeBoundingSphere();geo.computeBoundingBox();return parca[y]={geo,mat:ma.length>1?ma:ma[0]}}

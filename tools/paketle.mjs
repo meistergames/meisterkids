@@ -1,11 +1,11 @@
 /* Kaynak model paketlerinden (CC0) oyunda kullanılanları seçip tek dosyalarda toplar.
    Kullanım: node paketle.mjs <indirilen paketlerin klasörü> <çıktı klasörü> */
 import {NodeIO,Document} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
-import {dedup,prune,textureCompress,quantize,mergeDocuments,unpartition,getBounds,weld,resample,flatten,join} from '@gltf-transform/functions';
-import sharp from 'sharp';import {execSync} from 'child_process';import fs from 'fs';
+import {dedup,prune,simplify,textureCompress,quantize,mergeDocuments,unpartition,getBounds,weld,resample,flatten,join} from '@gltf-transform/functions';
+import {MeshoptSimplifier} from 'meshoptimizer';import sharp from 'sharp';import {execSync} from 'child_process';import fs from 'fs';
 const [,,DL,OUT]=process.argv,io=new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const all=execSync(`find ${DL} -name '*.glb' -o -name '*.gltf'`,{maxBuffer:1e8}).toString().trim().split('\n');
-const find=(dir,n)=>all.find(f=>f.includes(dir)&&new RegExp('/'+n+'\\.gl').test(f)&&!/samples/i.test(f));
+const find=(dir,n)=>all.find(f=>f.includes(dir)&&new RegExp('/'+n+'\\.gl(b|tf)(\\.glb)?$').test(f)&&!/samples/i.test(f));
 const c4=(s)=>['blue','green','red','yellow'].map(c=>s+'_'+c);
 const PK={
  sehir:['KayKit-City',['building_A_withoutBase','building_B_withoutBase','building_C_withoutBase','building_D_withoutBase','building_E_withoutBase','building_F_withoutBase','building_G_withoutBase','building_H_withoutBase','bush','bench','box_A','box_B','car_hatchback','car_police','car_sedan','car_stationwagon','car_taxi','dumpster','firehydrant','streetlight','trafficlight_A','trash_A','trash_B','watertower','road_straight','road_straight_crossing']],
@@ -18,13 +18,18 @@ const PK={
  banyo:['/banyo/',['bathtub','bathroomSink','bathroomMirror','toilet','washer','bear','ordek']],
  hayvan:['cube-pets',null],
  arac:['Starter-Kit',['vehicle-truck-red','vehicle-truck-green','vehicle-truck-yellow','vehicle-truck-purple','vehicle-motorcycle','cloud','coin','platform-grass-large-round']],
+ /* Tepe Yolu arabaları: Kenney Car Kit, Toy Car Kit, Space Kit (hepsi CC0) */
+ araba:['',['kenney-car-kit|firetruck','kenney-car-kit|tractor','kenney-car-kit|tractor-shovel','kenney-car-kit|race','kenney-car-kit|police','kenney-car-kit|ambulance','kenney-car-kit|garbage-truck','kenney-car-kit|suv-luxury','kenney-toy-car-kit|vehicle-monster-truck','kenney-toy-car-kit|vehicle-drag-racer']],
+ /* toprak kesitine gömülenler. kfosil: tools/fosil_heykel.py çıktısı */
+ kazi:['',['kfosil|trex','kfosil|trike','kfosil|ammonit','kfosil|balik','kfosil|mamut','kfosil|yumurta','kaykit-resource-bits|Gold_Bars_Stack_Medium','kaykit-resource-bits|Gold_Nuggets','kaykit-resource-bits|Gold_Nugget_Large','kaykit-resource-bits|Gems_Chest','kaykit-resource-bits|Gem_Large','kaykit-resource-bits|Gems_Pile_Large','kaykit-resource-bits|Parts_Cog','kaykit-dungeon|chest_gold','kaykit-dungeon|coin_stack_large','kaykit-dungeon|sword_shield_gold','kenney-pirate-kit|ship-wreck','kenney-pirate-kit|cannon','quaternius-fantasy-props|Vase_2','quaternius-fantasy-props|Vase_4','quaternius-fantasy-props|Chalice','quaternius-fantasy-props|Key_Gold','quaternius-fantasy-props|Pickaxe_Bronze','KayKit-Halloween|bone_A','KayKit-Halloween|bone_C','kenney-space-kit|alien','kenney-space-kit|meteor_detailed','kenney-space-kit|rock_crystalsLargeA','kenney-space-kit|craft_speederA']],
 };
 const sizes={};
 async function out(doc,n,tex=1024){await doc.transform(unpartition(),dedup(),prune({keepLeaves:true}),textureCompress({encoder:sharp,targetFormat:'webp',resize:[tex,tex],quality:88}),quantize({quantizePosition:14}));await io.write(`${OUT}/${n}.glb`,doc);console.log(n,(fs.statSync(`${OUT}/${n}.glb`).size/1024|0)+' KB')}
 const only=process.argv[4];
 for(const[k,[dir,list]]of Object.entries(PK)){if(only&&only!==k)continue;
  const L=list||[...new Set(all.filter(f=>f.includes(dir)).map(f=>f.split('/').pop().replace(/\.gl.*/,'')))].sort(),D=new Document(),sc=D.createScene(k);D.getRoot().setDefaultScene(sc);
- for(const n of L){const f=find(dir,n);if(!f){console.log('YOK',k,n);continue}const d=await io.read(f);
+ for(const n0 of L){const[dr,n]=n0.includes('|')?n0.split('|'):[dir,n0],f=find('/'+dr,n)||find(dr,n);if(!f){console.log('YOK',k,n);continue}const d=await io.read(f);
+  if(dr==='kfosil'){await MeshoptSimplifier.ready;await d.transform(weld(),simplify({simplifier:MeshoptSimplifier,ratio:n==='trex'?.16:n==='yumurta'?.06:.12,error:.004}))}
   if(k!=='hayvan')d.getRoot().listAnimations().forEach(a=>a.dispose());
   else if(n!=='animal-cat')0;
   const b=getBounds(d.getRoot().listScenes()[0]);sizes[k+'/'+n]=b.min.map((v,i)=>[+v.toFixed(2),+b.max[i].toFixed(2)]);

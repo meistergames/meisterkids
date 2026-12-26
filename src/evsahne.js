@@ -1,5 +1,5 @@
 /* ---------- ANA EKRAN: her oyun havada duran canlı bir ada. Kaydırınca ada, hava ve ışık değişir ---------- */
-import {T,S,cam,cv,sahne,hava,getir,esya,model,hayvan,karakter,foto,dongu,boyutta,golgeYeri,zemin,isle,doku,yazi,temas,lerp,sinir,Parca,K} from './motor.js';
+import {R,T,S,cam,cv,sahne,hava,getir,esya,model,hayvan,karakter,foto,dongu,boyutta,golgeYeri,zemin,isle,doku,yazi,temas,lerp,sinir,Parca,K} from './motor.js';
 import {OYUN} from './oyunlar.js';import {ben} from './kayit.js';import * as Ses from './ses.js';
 const AR=8.6,t0=new T.Color(1,1,1);
 /* taban: çimli üst, kayalık alt */
@@ -32,7 +32,7 @@ export let sec=0;let x=0,cikis=null;
 export async function evAc({degis,oyna}){evKapat();sec=sinir(ben().sec.ev||0,0,OYUN.length-1);x=sec;await ada(sec);sahne({hava:OYUN[sec].h,golge:7,sis:[45,120],fov:40});const f=[],B=[];
  /* altta geniş bulut denizi */
  const bm=isle(new T.MeshStandardMaterial({color:0xffffff,roughness:1,envMapIntensity:.9}),{rim:.8}),bg=new T.IcosahedronGeometry(1,3);for(let i=0;i<34;i++){const m=new T.Mesh(bg,bm);m.userData={x:(i*7.31)%46-23,z:-4-(i*3.7)%26,s:1.6+(i*1.37)%2.6};m.scale.set(m.userData.s*1.5,m.userData.s*.72,m.userData.s);B.push(m);S.add(m)}
- const ekle=i=>{if(i<0||i>=OYUN.length)return;Promise.resolve(ada(i)).then(a=>{if(cikis===son)S.add(a.g)}).catch(()=>{})};
+ const ekle=i=>{if(i<0||i>=OYUN.length)return;Promise.resolve(ada(i)).then(async a=>{if(a.g.parent)return;/* ilk kaydırma takılmasın: gölgelendiriciler ve dokular önceden hazırlanır */if(!a.h){a.h=1;try{await R.compileAsync(a.g,cam,S);a.g.traverse(o=>[].concat(o.material||[]).forEach(m=>m.map&&R.initTexture(m.map)))}catch{}}if(cikis===son)S.add(a.g)}).catch(()=>{})};
  const git=(i,ses=true)=>{i=sinir(i,0,OYUN.length-1);if(i!==sec){sec=i;ben().sec.ev=i;if(ses)Ses.cal('cevir',{v:.45});degis(i)}ekle(i);ekle(i+1);ekle(i-1)};
  let t0=null,hz=0;const D=q=>{t0={x:q.clientX,y:q.clientY,b:x,m:0,t:performance.now(),i:q.pointerId}},M=q=>{if(!t0||q.pointerId!==t0.i)return;const d=q.clientX-t0.x;t0.m=Math.max(t0.m,Math.abs(d));x=sinir(t0.b-d/(innerWidth<innerHeight?innerWidth*.72:innerWidth*.4),-.3,OYUN.length-.7)},U=q=>{if(!t0)return;const d=q.clientX-t0.x,h=performance.now()-t0.t;const a=t0;t0=null;if(q.type==='pointercancel')return;if(a.m<12){const u=q.clientX/innerWidth;if(u<.16)git(sec-1);else if(u>.84)git(sec+1);else oyna()}else if(h<350&&Math.abs(d)>30)git(Math.round(a.b)-Math.sign(d));else git(Math.round(x))};
  cv.addEventListener('pointerdown',D);addEventListener('pointermove',M);addEventListener('pointerup',U);addEventListener('pointercancel',U);const tus=q=>{if(q.key==='ArrowRight')git(sec+1);if(q.key==='ArrowLeft')git(sec-1);if(q.key==='Enter')oyna()};addEventListener('keydown',tus);
