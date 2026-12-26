@@ -54,8 +54,10 @@ export function karakter(n,s=1){const g=paket[n],o=new T.Group(),k=skClone(g.sce
 export function hayvan(n,s=1){const o=model('hayvan/animal-'+n,s),mx=new T.AnimationMixer(o),an={};paket.hayvan.animations.forEach(a=>{const[h,k]=a.name.split('|');if(h==='animal-'+n)an[k]=mx.clipAction(a)});let su=null;
  return{o,mx,ad:n,oyna(a,bir=false){const y=an[a];if(!y||su===y&&!bir)return;y.reset();y.setLoop(bir?T.LoopOnce:T.LoopRepeat);y.clampWhenFinished=false;y.fadeIn(.15).play();if(su&&su!==y)su.fadeOut(.15);su=y}}}
 
-const tx=new T.TextureLoader(),txs={};
-export function doku(n,rx=1,ry=rx,renk=true){const k=n+rx+ry;if(txs[k])return txs[k];const t=tx.load('tex/'+n+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(renk)t.colorSpace=T.SRGBColorSpace;return txs[k]=t}
+const tx=new T.TextureLoader(),txs={},bekD=[];
+/* istenen dokular inene kadar bekler (en çok 5 sn), yoksa ilk karede zemin siyah görünür */
+export const dokuBekle=()=>Promise.race([Promise.all(bekD.splice(0)),new Promise(r=>setTimeout(r,5000))]);
+export function doku(n,rx=1,ry=rx,renk=true){const k=n+rx+ry;if(txs[k])return txs[k];let t;bekD.push(new Promise(ok=>t=tx.load('tex/'+n+'.webp',ok,undefined,ok)));t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(renk)t.colorSpace=T.SRGBColorSpace;return txs[k]=t}
 export const zemin=(n,rx,ry,o={})=>isle(new T.MeshStandardMaterial({map:doku(n,rx,ry),normalMap:doku(n+'_n',rx,ry,false),roughness:.85,envMapIntensity:.4,...o}),{rim:.3});
 
 /* ---------- gökyüzü: renk geçişi, güneş, gürültüden bulut ---------- */
@@ -132,7 +134,7 @@ requestAnimationFrame(dn);
 export const foto=(y,{b=192,don=-.5,yuk=.28,s=1.1}={})=>{const o=y.isObject3D?y:model(y),sc=new T.Scene();sc.environment=env;sc.environmentIntensity=.35;const l=new T.DirectionalLight(0xfff4e0,2.1);l.position.set(-3,5,5);const l2=new T.DirectionalLight(0x9fc8ff,.9);l2.position.set(4,1,-3);o.rotation.y=don;sc.add(o,l,l2,new T.HemisphereLight(0xffffff,0xc8b8e8,.45));o.updateMatrixWorld(true);
  const bx=new T.Box3().setFromObject(o),c=bx.getCenter(new T.Vector3()),z=bx.getSize(new T.Vector3()),h=Math.max(z.x,z.y,z.z*.6)*.5*s,k=new T.OrthographicCamera(-h,h,h,-h,.1,100);k.position.set(c.x,c.y+20*yuk,c.z+20);k.lookAt(c);
  const n=b*2,rt=new T.WebGLRenderTarget(n,n,{samples:4,colorSpace:T.SRGBColorSpace}),bend=U.uBend.value.clone(),tm=R.toneMapping,ex=R.toneMappingExposure,ge=U.uGece.value,rm=U.uRim.value.clone();U.uGece.value=0;U.uBend.value.set(0,0);U.uRim.value.set(1,1,1);R.toneMapping=T.NoToneMapping;R.setRenderTarget(rt);R.setClearColor(0,0);R.clear();R.render(sc,k);const d=new Uint8Array(n*n*4);R.readRenderTargetPixels(rt,0,0,n,n,d);R.setRenderTarget(null);R.toneMapping=tm;R.toneMappingExposure=ex;U.uBend.value.copy(bend);U.uGece.value=ge;U.uRim.value.copy(rm);rt.dispose();
- const e=document.createElement('canvas');e.width=e.height=n;const x=e.getContext('2d'),im=x.createImageData(n,n),gm=v=>255*Math.min(1,Math.pow(v/255,1/2.2));for(let j=0;j<n;j++)for(let i=0;i<n;i++){const p=((n-1-j)*n+i)*4,q=(j*n+i)*4,a=d[p+3];if(a){const l=(d[p]*.3+d[p+1]*.59+d[p+2]*.11);for(let c=0;c<3;c++){let v=Math.max(0,l+(d[p+c]-l)*1.3)*.82;v=gm(v)/255;v=v*.45+v*v*(3-2*v)*.55;im.data[q+c]=v*255}}im.data[q+3]=a}x.putImageData(im,0,0);
+ const e=document.createElement('canvas');e.width=e.height=n;const x=e.getContext('2d'),im=x.createImageData(n,n),gm=v=>255*Math.min(1,Math.pow(v/255,1/2.2));for(let j=0;j<n;j++)for(let i=0;i<n;i++){const p=((n-1-j)*n+i)*4,q=(j*n+i)*4,a=d[p+3];if(a){const l=(d[p]*.3+d[p+1]*.59+d[p+2]*.11);for(let c=0;c<3;c++){let v=Math.max(0,l+(d[p+c]-l)*1.42)*.66;v=gm(v)/255;v=v*.2+v*v*(3-2*v)*.8;im.data[q+c]=v*255}}im.data[q+3]=a}x.putImageData(im,0,0);
  const f=document.createElement('canvas');f.width=f.height=b;const y2=f.getContext('2d');y2.imageSmoothingQuality='high';y2.drawImage(e,0,0,b,b);return f};
 
 /* parçacık patlaması: yıldız, toz, konfeti */

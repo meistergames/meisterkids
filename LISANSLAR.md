@@ -8,6 +8,7 @@
 | Sofia ve Robo (Gobot) karakterleri | GDQuest, github.com/gdquest-demos/godot-4-3D-Characters | CC BY 4.0, dosyalar küçültüldü |
 | Çim, ahşap, taş, duvar, fayans dokuları, lastik ördek | Poly Haven (polyhaven.com) | CC0 |
 | 3D motor | three.js | MIT |
+| Düğme simgeleri | Phosphor Icons (phosphoricons.com) | MIT |
 | Turbino'daki eşya modelleri ve dokular | Poly Haven (polyhaven.com) | CC0 |
 | Model çözücü | meshoptimizer | MIT |
 | Yazı tipi | Saira Condensed, Omnibus-Type | SIL OFL 1.1 |

@@ -1,6 +1,6 @@
 """Turbino'nun çocuk sürümünü üretir: turbino deposunun index.html'ine kolaylık ve çevrimdışı yamaları uygular.
 Kullanım: python3 tools/turbino_al.py <turbino klasörü>. Turbino gelişince yeniden çalıştır."""
-import sys,shutil,os
+import sys,shutil,os,re,json
 K=sys.argv[1];H=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','turbino');os.makedirs(H,exist_ok=True)
 for d in('ico','tex','mdl'):shutil.copytree(f'{K}/{d}',f'{H}/{d}',dirs_exist_ok=True)
 s=open(f'{K}/index.html',encoding='utf8').read()
@@ -30,5 +30,30 @@ y("const b=o.def.st[2];o.spin=t*(1.45-b*.07)","const b=o.def.st[2];o.spin=t*(1.4
 y("sfx.pick();$('msg').textContent=r+'. oldun!'","sfx.pick();try{parent.postMessage({turbino:r},location.origin)}catch{}$('msg').textContent=r+'. oldun!'")
 y("cup:()=>cup,","cup:()=>cup,inp,rank:()=>rankOf(player)+1,")
 y('<div class="seg" id="diff"><button>Kolay</button><button>Normal</button><button>Zor</button></div>','<div class="seg" id="diff"><button>Çok kolay</button><button>Kolay</button><button>Orta</button></div>')
+# arayüz: açıklama cümlesi ve kutu yok, düğmeler simge
+SV=json.loads(re.search(r'const I=(\{.*?\});\n',open(os.path.join(H,'..','src','simge.js'),encoding='utf8').read()).group(1))
+sm=lambda n:'<svg class="sm" viewBox="0 0 256 256" fill="currentColor">'+SV[n]+'</svg>'
+i=s.index('<script type="module">')+len('<script type="module">');s=s[:i]+'\nconst SM='+json.dumps({n:sm(n) for n in('play','trophy','house','trash','garage','flag-checkered','arrow-u-up-left','caret-double-up','arrow-clockwise','caret-right','timer','star')})+';'+s[i:]
+y('◀</button><b id="tn">',sm('caret-left')+'</button><b id="tn">');y('id="tx" aria-label="Sonraki pist">▶','id="tx" aria-label="Sonraki pist">'+sm('caret-right'))
+y('aria-label="Önceki araba">◀',' aria-label="Önceki araba">'+sm('caret-left'));y('aria-label="Sonraki araba">▶','aria-label="Sonraki araba">'+sm('caret-right'))
+for a,n in(('Hız','lightning'),('Yol tutuşu','tire'),('Denge','scales')):y(f'<div>{a}<div class="bar">',f'<div aria-label="{a}">{sm(n)}<div class="bar">')
+y('<button>Çok kolay</button><button>Kolay</button><button>Orta</button>',''.join(f'<button aria-label="{a}">{sm("fire")*k}</button>' for k,a in((1,'Çok kolay'),(2,'Kolay'),(3,'Orta'))))
+y('id="go">Yarış</button>','id="go" aria-label="Yarış"><span>'+sm('play')+'</span></button>');y('aria-label="Menüye dön">✕','aria-label="Menüye dön">'+sm('garage'))
+y('<b>Ağır çekim</b>','<b></b>');y('id="rg">Geç','id="rg" aria-label="Geç">'+sm('caret-right'));y('id="pg">Devam','id="pg" aria-label="Devam"><span>'+sm('caret-right')+'</span>');y('Kupayı bırak, baştan başla',sm('trash'))
+y('id="back">Araba değiştir','id="back" aria-label="Araba değiştir">'+sm('garage'));y('id="again">Tekrar yarış','id="again" aria-label="Tekrar yarış">'+sm('arrow-clockwise'))
+y("$('lt').textContent=`Mahalle yükleniyor… %${Math.round(a/b*100)}`","$('lt').textContent=`%${Math.round(a/b*100)}`");y('Mahalle kuruluyor…','');y("$('lt').textContent=TRACKS[i].ad+' hazırlanıyor…'","$('lt').textContent=TRACKS[i].ad",9)
+y("function note(t){$('note').textContent=t;noteT=2.2}","function note(){}");y("$('note').textContent='Ters yön!'","$('note').innerHTML=SM['arrow-u-up-left']")
+y("$('lap').textContent=`Tur ${l}/${laps}`","$('lap').innerHTML=SM['flag-checkered']+`${l}/${laps}`");y("$('msg').textContent=r+'. oldun!'","$('msg').textContent=r+'.'");y("$('msg').textContent='Bas!'","$('msg').innerHTML=SM['caret-double-up']")
+y("$('again').textContent=inCup?'Puan durumu':'Tekrar yarış'","$('again').innerHTML=SM[inCup?'trophy':'arrow-clockwise']")
+s=re.sub(r"\$\('et'\)\.textContent=\['Birinci! .*?\]\[r-1\]","$('et').innerHTML=[1,2,3].map(k=>`<i class=\"${r<=4-k?'on':''}\">${SM.star}</i>`).join('')",s,count=1)
+s=re.sub(r"\$\('back'\)\.textContent=(inCup\?[^;]*|'Araba değiştir');","$('back').innerHTML=SM.garage;",s)
+y("$('eb').textContent=`En iyi turun ${fmt(player.best)}${nb?', yeni rekor!':` · rekor ${fmt(b)}`}`","$('eb').innerHTML=SM[nb?'trophy':'timer']+fmt(player.best)");y("${c===player?' (sen)':''}","",9);y("${k===cup.me?' (sen)':''}","",9);y("'yolda…'","'…'")
+y("$('kupa').textContent=cup&&cup.i?`Kupaya devam et (${cup.i+1}/6)`:'Kupa: 6 pist'","$('kupa').innerHTML=SM.trophy+(cup&&cup.i?`${cup.i+1}/6`:'')")
+y("$('ct').textContent=fin?'Kupa bitti':done?`${cup.i}. yarış tamam`:'Kupa'","$('ct').innerHTML=SM.trophy");y("${TRACKS[t].ad}</i>`).join('')","${i+1}</i>`).join('')")
+s=re.sub(r"\$\('cn2'\)\.textContent=fin\?''.*?;\$\('cg'\)\.textContent=fin\?'Kürsüye':'Yarış';\$\('cq'\)\.textContent=[^;]*;","$('cn2').textContent='';$('cg').innerHTML='<span>'+SM[fin?'trophy':'play']+'</span>';$('cq').innerHTML=SM.garage;",s,count=1)
+s=re.sub(r"\$\('pt'\)\.textContent=me===1.*?;\$\('pp'\)\.textContent=[^;]*;","$('pt').innerHTML=SM.trophy+me+'.';$('pp').textContent='';",s,count=1)
+CS=open(os.path.join(H,'..','tools','turbino_stil.css'),encoding='utf8').read()
+i=s.rindex('</head>');s=s[:i]+'<style>'+CS+'</style>'+s[i:]
+for t in('oldun','Bas!','Araba değiştir<','Puan durumu','Gaz otomatik. Kaydır tuşunu virajda'):print('kalan' if t in s else 'temiz',t)
 assert 'https://cdn' not in s and 'googleapis' not in s
 open(f'{H}/index.html','w',encoding='utf8').write(s);print('tamam',len(s)//1024,'KB, eklentiler',ad)

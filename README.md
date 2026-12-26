@@ -23,6 +23,8 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 
 - `src/motor.js`: çizim, ışık, hava (`HAVA`), efektler, model yükleme (`esya`, `model`, `hayvan`, `karakter`, `coklu`)
 - `src/ana.js`: ana ekran, süre sınırı, ebeveyn paneli
+- `src/evsahne.js`: ana ekrandaki 3D adalar
+- `src/ui.js`: düğme, seçim, sonuç, el hareketi. `src/simge.js`: ikonlar
 - `src/oyunlar.js`: oyun listesi ve grupları
 - `src/soru.js`: işlem soruları, seviye 1-10, başarıya göre kendini ayarlar
 - `src/kayit.js`: kayıt yalnız cihazda (`localStorage`). `L('Türkçe','Almanca')` iki dilli yazı
@@ -31,15 +33,24 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 ## Yeni oyun eklemek
 
 1. `src/<id>.js`: `baslat()` ve `bitir()` dışa açar. Hazır parçalar `motor.js`, `ui.js`, `ses.js` içinde; soruluk turlar için `sinif.js`.
-2. `img/k-<id>.webp`: oyunun içinden kapak resmi.
-3. `src/oyunlar.js`: listeye bir satır, `grup` alanı `eglence` ya da `ogren`.
+2. `src/evsahne.js` içindeki `ADA`: oyunun ana ekrandaki canlı adası.
+3. `img/i-<id>.webp`: kesme simge. `tools/simge_oyun.js` gerçek modelden üretir.
+4. `src/oyunlar.js`: listeye bir satır, `grup` alanı `eglence` ya da `ogren`.
+
+## Ekran kuralları
+
+- Çocuk ekranında açıklama cümlesi yok. Öğretme `ipucu(...)` ile: hareket eden el ve ses.
+- Düğmeler simgeli: `dugme('ikon adı', ...)`. Emoji yok. Yeni ikon `tools/simge.mjs` listesine eklenir.
+- Kare kart, beyaz kutu, çerçeveli küçük resim yok. Ekran canlı sahnenin üstünde durur.
+- Oyun sonu `sonuc(...)`, seçim ekranı `secici(...)`, kısa bildirim `olay(...)`.
+- Yazı yalnız oyun adı, karakter adı, sayılar ve ebeveyn panelinde.
 
 Süre sınırı, yıldızlar, geri düğmesi ve çevrimdışı çalışma kendiliğinden gelir. Eğlence oyunlarına işlem konmaz.
 
 ## Araçlar
 
 - `tools/paketle.mjs`: model paketlerinden kullanılanları seçip `mdl/` içine toplar
-- `tools/turbino_al.py <turbino klasörü>`: Turbino'dan çocuk sürümünü üretir. `turbino/` elle düzenlenmez
+- `tools/turbino_al.py <turbino klasörü>`: Turbino'dan çocuk sürümünü üretir, görünüşü `tools/turbino_stil.css`. `turbino/` elle düzenlenmez
 - `tools/tom_heykel.py`: Tom'un modelini üretir (`mdl/tom.bin`)
 
 Yerelde denemek için `python3 -m http.server`. Lisanslar: `LISANSLAR.md`.
