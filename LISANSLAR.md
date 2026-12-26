@@ -3,10 +3,10 @@
 | Ne | Kaynak | Lisans |
 |---|---|---|
 | Şehir, parkur, orman, bayram, yemek, ev modelleri; Gezgin, Dağcı, Şövalye, Büyücü | KayKit, Kay Lousberg (kaylousberg.com) | CC0 |
-| Hayvanlar, kamyonetler, motor, altın, bulut, ses efektleri | Kenney (kenney.nl) | CC0 |
+| Hayvanlar, banyo eşyaları, kamyonetler, motor, altın, bulut, ses efektleri | Kenney (kenney.nl) | CC0 |
 | Kayma sesi | Landeplage | CC0 |
 | Sofia ve Robo (Gobot) karakterleri | GDQuest, github.com/gdquest-demos/godot-4-3D-Characters | CC BY 4.0, dosyalar küçültüldü |
-| Çim, ahşap, taş, duvar dokuları | Poly Haven (polyhaven.com) | CC0 |
+| Çim, ahşap, taş, duvar, fayans dokuları, lastik ördek | Poly Haven (polyhaven.com) | CC0 |
 | 3D motor | three.js | MIT |
 | Turbino'daki eşya modelleri ve dokular | Poly Haven (polyhaven.com) | CC0 |
 | Model çözücü | meshoptimizer | MIT |

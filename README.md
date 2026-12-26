@@ -10,7 +10,7 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 |---|---|
 | `src/kosu.js` | Koş Koş: üç şeritli koşu, 6 bölge, 6 karakter, sürpriz kapıları |
 | `src/tepe.js` | Tepe Tırmanışı: fizikli araba, 4 dünya, 5 araç |
-| `src/tom.js`, `src/tomkedi.js` | Tom Kedi: 4 oda, konuşma tekrarı. Tüylü modelin kendisi `tomkedi.js` |
+| `src/tom.js`, `src/tomkedi.js` | Tom Kedi: 5 oda (salon, mutfak, banyo, bahçe, yatak), konuşma tekrarı. Tüylü modelin kendisi `tomkedi.js` |
 | `src/yapboz.js` | Resimli Bulmaca: 6, 12, 24, 40 parça |
 | `src/say.js`, `src/tren.js`, `src/balon.js` | Sayı oyunları, soruluk tur iskeleti `src/sinif.js` |
 | `src/hafiza.js` | Eşini Bul |
