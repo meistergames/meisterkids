@@ -53,6 +53,7 @@ y("$('ct').textContent=fin?'Kupa bitti':done?`${cup.i}. yarış tamam`:'Kupa'","
 s=re.sub(r"\$\('cn2'\)\.textContent=fin\?''.*?;\$\('cg'\)\.textContent=fin\?'Kürsüye':'Yarış';\$\('cq'\)\.textContent=[^;]*;","$('cn2').textContent='';$('cg').innerHTML='<span>'+SM[fin?'trophy':'play']+'</span>';$('cq').innerHTML=SM.garage;",s,count=1)
 s=re.sub(r"\$\('pt'\)\.textContent=me===1.*?;\$\('pp'\)\.textContent=[^;]*;","$('pt').innerHTML=SM.trophy+me+'.';$('pp').textContent='';",s,count=1)
 CS=open(os.path.join(H,'..','tools','turbino_stil.css'),encoding='utf8').read()
+s=s.replace("const c=S.ctx=new A()","try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{};const c=S.ctx=new A()",1) # iPhone sessiz anahtarı
 i=s.rindex('</head>');s=s[:i]+'<style>'+CS+'</style>'+s[i:]
 for t in('oldun','Bas!','Araba değiştir<','Puan durumu','Gaz otomatik. Kaydır tuşunu virajda'):print('kalan' if t in s else 'temiz',t)
 assert 'https://cdn' not in s and 'googleapis' not in s

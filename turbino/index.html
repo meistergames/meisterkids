@@ -808,7 +808,7 @@ function loadTrack(id){if(id===trackId)return;trackId=id;TRACK=TRACKS[id];seed=7
  for(const[x,y,z]of ESYA[id][0])LAMPS.push({x,y:y+17.3,z});roll();raced=false;gfxApply();fitMap()}
 /* ---------- ses: WebAudio ile üretilir ---------- */
 const S={ctx:null,on:true};
-function audioInit(){if(S.ctx){S.ctx.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=S.ctx=new A(),m=S.m=c.createGain();m.gain.value=S.on?.5:0;m.connect(c.destination);
+function audioInit(){if(S.ctx){S.ctx.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{};const c=S.ctx=new A(),m=S.m=c.createGain();m.gain.value=S.on?.5:0;m.connect(c.destination);
  const nb=S.nb=c.createBuffer(1,c.sampleRate,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const f=S.f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;S.eg=c.createGain();S.eg.gain.value=0;f.connect(S.eg);S.eg.connect(m);S.o=['sawtooth','square'].map((t,i)=>{const o=c.createOscillator();o.type=t;o.frequency.value=90;const g=c.createGain();g.gain.value=i?.25:.5;o.connect(g);g.connect(f);o.start();return o});
  const n=c.createBufferSource();n.buffer=nb;n.loop=true;const bf=c.createBiquadFilter();bf.type='bandpass';bf.frequency.value=1500;bf.Q.value=1.2;S.sg=c.createGain();S.sg.gain.value=0;n.connect(bf);bf.connect(S.sg);S.sg.connect(m);n.start()}

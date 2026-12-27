@@ -1,8 +1,10 @@
 /* ---------- SES: efektler, müzik, sesli anlatım ---------- */
 import {kayit,yaz} from './kayit.js';
+/* iPhone: yandaki sessiz anahtarı web seslerini susturur; 'playback' türü oyun sesini müzik gibi çaldırır */
+const oturum=()=>{try{if(navigator.audioSession&&navigator.audioSession.type!=='play-and-record')navigator.audioSession.type='playback'}catch{}};
 let ac,ana,muz,buf={};const AD=['coin','jump','land','break','fall','tik','koy','al','cevir','engine','impact','skid'];
 export const baglam=()=>ac;
-export function sesAc(){if(ac){if(ac.state!=='running')ac.resume();return}const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();ana=ac.createGain();ana.connect(ac.destination);muz=ac.createGain();muz.gain.value=.0;muz.connect(ana);seviye();AD.forEach(n=>fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>buf[n]=b).catch(()=>{}))}
+export function sesAc(){oturum();if(ac){if(ac.state!=='running')ac.resume();return}const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();ac.resume?.();ana=ac.createGain();ana.connect(ac.destination);muz=ac.createGain();muz.gain.value=.0;muz.connect(ana);seviye();AD.forEach(n=>fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>buf[n]=b).catch(()=>{}))}
 export function seviye(){if(ana)ana.gain.value=kayit.ses?1:0;if(!kayit.ses)window.speechSynthesis?.cancel()}
 export function cal(n,{v=.6,hiz=1,don=false}={}){if(!ac||!buf[n])return null;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[n];s.playbackRate.value=hiz;s.loop=don;g.gain.value=v;s.connect(g).connect(ana);s.start();return{s,g,dur(){try{s.stop()}catch{}}}}
 export function nota(f,t=0,s=.18,v=.18,tip='triangle',hed=ana){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),z=ac.currentTime+t;o.type=tip;o.frequency.value=f;g.gain.setValueAtTime(0,z);g.gain.linearRampToValueAtTime(v,z+.012);g.gain.exponentialRampToValueAtTime(.0008,z+s);o.connect(g).connect(hed);o.start(z);o.stop(z+s+.03)}
@@ -21,5 +23,7 @@ export function muzik(k){if(k===mk)return;mk=k;clearInterval(mt);if(!ac){return}
 export const muzikAyar=()=>{const k=mk;mk=null;muzik(null);mk=null;muzik(k)};
 let hb;function hisir(){if(!hb){hb=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=hb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return hb}
 /* telefonun kendi okuma sesiyle anlatım, internet gerekmez */
-export function soyle(s,{hizli=false,kes=true,dil:d0}={}){if(!kayit.ses||!kayit.anlat||!window.speechSynthesis)return;try{const y=speechSynthesis;if(kes&&(y.speaking||y.pending))y.cancel();const u=new SpeechSynthesisUtterance(String(s)),dil=(d0||kayit.dil)==='de'?'de':'tr';u.lang=dil==='de'?'de-DE':'tr-TR';const v=y.getVoices().find(q=>q.lang.toLowerCase().startsWith(dil));if(!v&&y.getVoices().length)return;if(v)u.voice=v;u.rate=hizli?1.15:.98;u.pitch=1.12;y.speak(u)}catch{}}
+export function soyle(s,{hizli=false,kes=true,dil:d0}={}){if(!kayit.ses||!kayit.anlat||!window.speechSynthesis)return;try{const y=speechSynthesis;const kesti=kes&&(y.speaking||y.pending);if(kesti)y.cancel();const u=new SpeechSynthesisUtterance(String(s)),dil=(d0||kayit.dil)==='de'?'de':'tr';u.lang=dil==='de'?'de-DE':'tr-TR';const v=y.getVoices().find(q=>q.lang.toLowerCase().startsWith(dil));if(!v&&y.getVoices().length)return;if(v)u.voice=v;u.rate=hizli?1.15:.98;u.pitch=1.12;son_=u;clearTimeout(zm);if(kesti)zm=setTimeout(()=>y.speak(u),70);else y.speak(u)}catch{}}
 export const acikMi=()=>kayit.ses;
+/* tarayıcı sesi ancak parmak kalkınca açar: çalışana kadar her dokunuşta dene, konuşmayı da ilk dokunuşta uyandır */
+let son_=null,zm=0,uyandi=false;for(const o of['pointerup','touchend','click'])addEventListener(o,()=>{if(!ac||ac.state!=='running')sesAc();if(!uyandi&&window.speechSynthesis){uyandi=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch{}}},{capture:true,passive:true});

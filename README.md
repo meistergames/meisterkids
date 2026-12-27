@@ -13,7 +13,7 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 | `src/tom.js`, `src/tomkedi.js` | Tom Kedi: 5 oda (salon, mutfak, banyo, bahçe, yatak), konuşma tekrarı. Tüylü modelin kendisi `tomkedi.js` |
 | `src/yapboz.js` | Resimli Bulmaca: 6, 12, 24, 40 parça |
 | `src/say.js`, `src/tren.js`, `src/balon.js` | Sayı oyunları, soruluk tur iskeleti `src/sinif.js` |
-| `src/satranc.js`, `satranc_tas.js`, `satranc_kural.js`, `satranc_veri.js` | Satranç: ekran, taşlar, kurallar + yapay zekâ, bulmacalar (`tools/satranc_uret.mjs` üretir ve doğrular). Anlatım her dilde Almanca |
+| `src/satranc.js`, `satranc_tas.js`, `satranc_kural.js`, `satranc_veri.js` | Satranç: ekran, taşlar, kurallar + yapay zekâ, bulmacalar (`tools/satranc_uret.mjs` üretir ve doğrular). Anlatım her dilde Almanca. Taşlar klasik siluet + kontur; boş yerden sürükle = döndür, iki parmak = yakınlaş, çift dokun = ilk görünüm |
 | `src/bebek.js`, `bebek_model.js`, `bebek_yuz.js`, `bebek_dolap.js` | Moda bebeği. Yeni elbise, saç rengi, ayakkabı, takı: `bebek_dolap.js` içine bir satır; saç modeli: `bebek_model.js` `SAC` |
 | `src/hafiza.js` | Eşini Bul |
 | `src/arena.js` | Kartopu Arenası: 3'e 3 takım oyunu, 6 kahraman, 3 alan. Zorluk kazandıkça artar, kaybettikçe azalır |
