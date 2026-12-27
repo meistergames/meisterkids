@@ -1,5 +1,5 @@
 /* ---------- KOŞU: üç şeritli sonsuz koşu ---------- */
-import {T,S,cam,sahne,getir,esya,model,karakter,tek,hava,HAVA,dongu,fx,U,golgeYeri,Parca,yagis,zemin,yazi,temas,lerp,sinir,ras,sec,boyutta,isle,K,R,saat,kar,foto,isit,isitAd} from './motor.js';
+import {T,S,cam,sahne,getir,esya,model,karakter,tek,hava,HAVA,dongu,fx,U,golgeYeri,Parca,yagis,zemin,yazi,temas,lerp,sinir,ras,sec,boyutta,isle,K,R,saat,kar,foto,isit,isitAd,tekUzak} from './motor.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {el,kat,img,sonuc,rekor,secici,ipucu,yuzen,tikla,olay,logo,isinlar,rekorH,sim} from './ui.js';import * as Ses from './ses.js';import {ben,L} from './kayit.js';
 const SW=2.5,UZ=30;/* şerit genişliği, parça uzunluğu */
@@ -8,7 +8,7 @@ export const KAR=[{id:'sofia',ad:'Sofia',s:1.28,run:'Run',jump:'Jump',idle:'Idle
 const BOL=[{ad:'sehir',h:'gunduz'},{ad:'orman',h:'orman'},{ad:'aksam',h:'aksam'},{ad:'kar',h:'kar',yag:'kar'},{ad:'gece',h:'gece'},{ad:'yagmur',h:'gece',yag:'yagmur'}];
 const g0=new Map(),ort={};
 import {grupAl} from './paket3b.js';
-function birles(l){const by=new Map(),m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();for(const[n,x,y,z,s=1,r=0]of l){const p=tek(n);p.gr??=(()=>{const mm=[].concat(p.mat),g=p.geo;return(g.groups.length?g.groups:[{start:0,count:(g.index||g.attributes.position).count,materialIndex:0}]).map(q=>[mm[q.materialIndex],grupAl(g,q.start,q.count)])})();m.compose(new T.Vector3(x,y,z),q.setFromEuler(e.set(0,r,0)),Array.isArray(s)?new T.Vector3(...s):new T.Vector3(s,s,s));p.gr.forEach(([k,q])=>{const h=q.clone().applyMatrix4(m);by.has(k)?by.get(k).push(h):by.set(k,[h])})}
+function birles(l){const by=new Map(),m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();for(const[n,x,y,z,s=1,r=0]of l){const p=tekUzak(n);p.gr??=(()=>{const mm=[].concat(p.mat),g=p.geo;return(g.groups.length?g.groups:[{start:0,count:(g.index||g.attributes.position).count,materialIndex:0}]).map(q=>[mm[q.materialIndex],grupAl(g,q.start,q.count)])})();m.compose(new T.Vector3(x,y,z),q.setFromEuler(e.set(0,r,0)),Array.isArray(s)?new T.Vector3(...s):new T.Vector3(s,s,s));p.gr.forEach(([k,q])=>{const h=q.clone().applyMatrix4(m);by.has(k)?by.get(k).push(h):by.set(k,[h])})}
  const o=new T.Group();for(const[k,v]of by){const h=new T.Mesh(mergeGeometries(v),k);h.castShadow=h.receiveShadow=true;o.add(h)}return o}
 const duz=(w,l,mt,y,x=0)=>{const h=new T.Mesh(new T.PlaneGeometry(w,l).rotateX(-Math.PI/2),mt);h.position.set(x,y,-l/2);h.receiveShadow=true;return h};
 const karM=()=>isle(new T.MeshStandardMaterial({color:0xd3def0,roughness:.7}),{rim:.5});
@@ -39,7 +39,7 @@ function kos(KR){sahne({hava:'gunduz',golge:19,sis:[60,125],egim:[0,.0016]});let
  const hud=el(`<div class="hud"><div class="hp">${img('altin')}<b id="ka">0</b></div><div class="hp">${sim('sneaker-move')}<b id="km">0</b></div><div class="hp can">${[0,1,2].map(()=>img('kalp')).join('')}</div></div>`),kE=hud.querySelector('#ka'),mE=hud.querySelector('#km'),cE=hud.querySelectorAll('.can img');
  let d=window.__d0||0,v=V0,se=0,x=0,y=0,vy=0,yuv=0,can=3,al=0,dok=0,say=3.2,uc=0,mik=0,bit=0,kasil=0,egik=0,onc=0,adimT=0,sars=0;const nes=[],alt=[],par=[];let son=d+40,sonP=(Math.floor(d/UZ)-1)*UZ,kapiS=d+260,kapi=null,hz=0,frenle=1;
  const bolge=m=>BOL[Math.floor(Math.max(0,m)/420)%BOL.length];
- const parcaEkle=()=>{const p=parcaYap(bolge(sonP),(sonP/UZ+3|0)%3);p.d=sonP;sonP+=UZ;S.add(p);par.push(p)};for(let i=0;i<7;i++)parcaEkle();
+ const parcaEkle=()=>{const p=parcaYap(bolge(sonP),(sonP/UZ+3|0)%3);p.d=sonP;sonP+=UZ;S.add(p);par.push(p)};for(let i=0;i<6;i++)parcaEkle();
  const koy=(o,q)=>{o.position.x=q.s*SW;o.position.z=-(q.d-d);S.add(o);nes.push(Object.assign(q,{o}));return q};
  const altin=(s,m,yy=.55,k='arac/coin')=>{const o=esya(k,k==='arac/coin'?1.75:k.includes('heart')?.9:.75);o.castShadow=k!=='arac/coin';const q={s,d:m,y:yy,o,k};o.position.set(s*SW,yy,-(m-d));S.add(o);alt.push(q)};
  function alcak(s,m){const o=esya(sec(['parkur/barrier_2x1x1_red','parkur/barrier_2x1x1_yellow']),[1.05,.95,.9]);koy(o,{s,d:m,u:.9,h:.9,tip:'al'})}

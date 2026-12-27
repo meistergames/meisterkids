@@ -49,6 +49,10 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 - Oyunlar adları eskisi gibi kullanır (`esya('orman/Tree_1_A_Color1')`, `model('araba/police')`, `hayvan('fox')`); üretimi `motor.js` yapar.
 
 ## Akıcılık kuralları
+- Sahne başına en çok 400 bin üçgen (gölge dahil). Kalabalıkta `coklu` ve `birles` hafif sürümü (`tekUzak`) kullanır.
+- İskeletli modele dokunma `vurKur` elipsleriyle yapılır; üçgen üçgen ışın atma. Çok sayıda küçük parça `InstancedMesh` olur.
+- Uzun hesap (satranç) `Worker` içinde. Telefonda cila, kadife, yanardöner katmanları kapalıdır (`__ucuz`).
+- Ebeveyn panelindeki gösterge simgeli satır oyun başına kare hızını ve takılma sayısını verir.
 - Telefonda model hesaplanmaz: `araba_motor.js`, `doga_motor.js` ya da `esya_motor.js` değişince `python3 tools/pisir.py <yerel adres> <meshoptimizer klasörü>` çalıştır. `mdl/h_*.bin` (modeller) ve `img/h` (küçük resimler) yenilenir; unutulursa yayın durur.
 - Yeni ada kendiliğinden açılışta hazırlanır. Oyunda sonradan beliren eşyaları `baslat` içinde `isitAd([...])` ile yükleme perdesi arkasında hazırla.
 - Oyun sırasında `foto()` çağırma, `fotoUrl` ya da `fotoCiz` kullan.

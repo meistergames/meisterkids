@@ -1,10 +1,7 @@
 /* ---------- TOM: tüylü kedi. Heykeli tools/tom_heykel.py üretir, tüyler katman katman çizilir ---------- */
-import {T,isle,U,K,lerp,sinir} from './motor.js';
+import {T,isle,U,K,lerp,sinir,vurKur} from './motor.js';
 let veri;
-export async function tomYukle(){if(veri)return veri;const b=await(await fetch('mdl/tom.bin')).arrayBuffer(),h=new Uint32Array(b,0,2),n=h[0],f=h[1];let o=8;const al=(C,k)=>{const a=new C(b.slice(o,o+k*C.BYTES_PER_ELEMENT));o+=k*C.BYTES_PER_ELEMENT;return a};
- const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(al(Float32Array,n*3),3));g.setAttribute('normal',new T.BufferAttribute(al(Float32Array,n*3),3));
- const c=al(Uint8Array,n*4),r=new Uint8Array(n*3),t=new Uint8Array(n);for(let i=0;i<n;i++){r[i*3]=c[i*4];r[i*3+1]=c[i*4+1];r[i*3+2]=c[i*4+2];t[i]=c[i*4+3]}g.setAttribute('renk',new T.BufferAttribute(r,3,true));g.setAttribute('tuy',new T.BufferAttribute(t,1,true));
- g.setAttribute('skinIndex',new T.BufferAttribute(al(Uint8Array,n*4),4));g.setAttribute('skinWeight',new T.BufferAttribute(al(Uint8Array,n*4),4,true));g.setIndex(new T.BufferAttribute(al(Uint16Array,f*3),1));return veri=g}
+export async function tomYukle(){if(veri)return veri;const{paketYukle,geoOku}=await import('./hayvan_model.js'),p={};await paketYukle('tom',p);return veri=geoOku(p.tom)}
 let tuyT;function tel(){if(tuyT)return tuyT;const n=256,c=64,d=new Uint8Array(n*n*4),r=new Float32Array(c*c*3);for(let i=0;i<r.length;i++)r[i]=Math.random();for(let y=0;y<n;y++)for(let x=0;x<n;x++){let h=0;const u=x/n*c,v=y/n*c;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const a=Math.floor(u)+i,b=Math.floor(v)+j,k=(((b+c)%c)*c+(a+c)%c)*3,dx=u-(a+.2+r[k]*.6),dy=v-(b+.2+r[k+1]*.6),q=Math.max(0,1-Math.hypot(dx,dy)/.62)*(.55+.45*r[k+2]);h=Math.max(h,q)}const p=(y*n+x)*4;d[p]=h*255;d[p+3]=255}tuyT=new T.DataTexture(d,n,n);tuyT.wrapS=tuyT.wrapT=T.RepeatWrapping;tuyT.magFilter=T.LinearFilter;tuyT.minFilter=T.LinearMipmapLinearFilter;tuyT.generateMipmaps=true;tuyT.needsUpdate=true;return tuyT}
 export const TU={uSert:{value:0},uR:{value:0},uKir:{value:0},uIsl:{value:0}};
 export function kurkM(h){const m=new T.MeshStandardMaterial({roughness:.78,envMapIntensity:.5});TU.uSert.value=K.q<2?1:0;/* düşük grafikte kenar yumuşatma yok, tüyler kesin çizilir */if(h>0){m.alphaToCoverage=true}
@@ -19,7 +16,7 @@ export function kurkM(h){const m=new T.MeshStandardMaterial({roughness:.78,envMa
  m.customProgramCacheKey=()=>'tom'+(h>0);return m}
 export const KE=['govde','kafa','kulakL','kulakR','kolL','kolR','kuy1','kuy2','kuy3','cene'];
 const PV=[[0,.35,0],[0,1.5,0],[-.5,2.5,0],[.5,2.5,0],[-.42,1.22,.04],[.42,1.22,.04],[0,.42,-.38],[.34,.34,-.74],[.78,.62,-.86],[0,1.72,.4]],BA=[-1,0,1,1,0,0,0,6,7,1];
-export function tomYap(){const g=veri,o=new T.Group(),bo=PV.map(()=>new T.Bone()),b={};bo.forEach((q,i)=>{const p=BA[i];q.position.set(...PV[i].map((v,k)=>v-(p>=0?PV[p][k]:0)));if(p>=0)bo[p].add(q);b[KE[i]]=q});o.add(bo[0]);o.updateMatrixWorld(true);const sk=new T.Skeleton(bo),n=K.q>2?20:K.q>1?15:10;
+export function tomYap(){const g=veri,o=new T.Group(),bo=PV.map(()=>new T.Bone()),b={};bo.forEach((q,i)=>{const p=BA[i];q.position.set(...PV[i].map((v,k)=>v-(p>=0?PV[p][k]:0)));if(p>=0)bo[p].add(q);b[KE[i]]=q});o.add(bo[0]);o.updateMatrixWorld(true);const sk=new T.Skeleton(bo),n=K.q>2?14:K.q>1?10:6;
  for(let i=0;i<=n;i++){const m=new T.SkinnedMesh(g,kurkM(i/n));m.bind(sk,new T.Matrix4());m.frustumCulled=false;m.castShadow=i===0;m.receiveShadow=true;m.renderOrder=i;o.add(m)}
  const kafa=b.kafa,ek=(ge,ma,x,y,z,s=1)=>{const m=new T.Mesh(ge,ma);m.position.set(x,y-1.5,z);Array.isArray(s)?m.scale.set(...s):m.scale.setScalar(s);kafa.add(m);return m};
  /* gözler */
@@ -37,6 +34,7 @@ export function tomYap(){const g=veri,o=new T.Group(),bo=PV.map(()=>new T.Bone()
  const at=new T.Group(),am=isle(new T.MeshStandardMaterial({color:0x2458c8,roughness:.85}),{bend:false}),a1=new T.Mesh(new T.TorusGeometry(.47,.115,18,48),am);a1.rotation.x=1.5708;a1.scale.set(1.05,.92,1.1);at.add(a1);const uc=new T.Mesh(new T.CapsuleGeometry(.1,.34,8,18),am);uc.scale.set(1.15,1,.5);uc.position.set(.2,-.25,.52);uc.rotation.set(-.12,0,.18);at.add(uc);const s1=new T.Mesh(new T.TorusGeometry(.12,.02,10,24),new T.MeshStandardMaterial({color:0xffd23c,roughness:.5}));s1.scale.set(1,.5,1);s1.rotation.x=1.5708;s1.position.set(.225,-.36,.54);at.add(s1);at.position.set(0,1.44-.35,.03);at.traverse(q=>q.castShadow=true);b.govde.add(at);
  const sap=new T.Group();sap.position.set(0,2.78-1.5,-.03);kafa.add(sap);
  const h={goz:1,agiz:0,bak:[0,0],mut:1,uyku:0},c={...h,bak:[0,0]};let kt=2,kv=0;
+ vurKur(o,o.children.find(q=>q.isSkinnedMesh));
  return{o,b,h,atki:at,sapka:sap,kurk:TU,
   /* h: hedef yüz. goz 0 kapalı 1 açık, agiz 0..1, bak [x,y], mut -1..1 */
   git(dt,t){TU.uR.value=t*1.6;const k=1-Math.exp(-dt*14);kt-=dt;if(kt<0){kv=1;kt=2+Math.random()*3.5}kv=Math.max(0,kv-dt*7);c.goz=lerp(c.goz,h.goz,k);c.agiz=lerp(c.agiz,h.agiz,1-Math.exp(-dt*26));c.mut=lerp(c.mut,h.mut,k);c.bak[0]=lerp(c.bak[0],h.bak[0],k);c.bak[1]=lerp(c.bak[1],h.bak[1],k);
