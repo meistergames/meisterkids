@@ -124,7 +124,9 @@ addEventListener('resize',boyut);
 /* ---------- döngü ---------- */
 let adim=null,son=0,yavas=0,kare=0;export let saat=0;export const dur={v:false};
 export const dongu=f=>{adim=f;son=0;yavas=kare=0};
-export function tik(dt){saat+=dt;adim?.(dt,saat);if(adim)ciz()}
+/* iPhone'da sayfanın yetişemediği alt şerit yalnız kök zemin rengini gösterir: onu sahnenin alt kenarına uydur */
+let zs=0;const px4=new Uint8Array(4),uz=document.documentElement;function zemRenk(){if(!uz.classList.contains('uzun')||(zs=(zs+1)%60)!==1)return;const g=R.getContext();let r=[0,0,0];for(const x of[.2,.5,.8]){g.readPixels(Math.floor(g.drawingBufferWidth*x),3,1,1,g.RGBA,g.UNSIGNED_BYTE,px4);for(let i=0;i<3;i++)r[i]+=px4[i]/3}uz.style.setProperty('--zem0',`rgb(${r.map(Math.round)})`)}
+export function tik(dt){saat+=dt;adim?.(dt,saat);if(adim){ciz();zemRenk()}}
 export const sim=dt=>{saat+=dt;adim?.(dt,saat)};
 function dn(t){requestAnimationFrame(dn);if(!adim||dur.v||document.hidden||window.__dur){son=0;return}const g=son?(t-son)/1000:.016;son=t;tik(Math.min(g,.05));
  if(++kare>40){if(g>.026)yavas++;if(kare>140){if(yavas>55&&K.olcek>.55){K.olcek*=.85;boyut()}kare=40;yavas=0}}}

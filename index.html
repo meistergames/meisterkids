@@ -7,8 +7,8 @@
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/loaders/":"./lib/","three/addons/utils/":"./lib/","three/addons/environments/":"./lib/","three/addons/geometries/":"./lib/"}}</script>
 <script>/* iPhone ana ekran uygulaması yüksekliği durum çubuğu kadar eksik bildirir: gerçek ekran boyunu kullan */
 (()=>{const d=Object.getOwnPropertyDescriptor(window,'innerHeight'),h0=()=>d&&d.get?d.get.call(window):document.documentElement.clientHeight,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,
-boy=()=>{const h=h0();if(!ios||!(navigator.standalone||matchMedia('(display-mode:standalone)').matches))return h;const a=screen.width,b=screen.height,t=innerWidth>h?Math.min(a,b):Math.max(a,b);return t>h&&t-h<110?t:h},
-yaz=()=>document.documentElement.style.setProperty('--ek',boy()+'px');try{Object.defineProperty(window,'innerHeight',{configurable:true,get:boy})}catch{}yaz();addEventListener('resize',yaz);addEventListener('orientationchange',()=>setTimeout(()=>dispatchEvent(new Event('resize')),350))})()</script></head><body>
+boy=()=>{const h=h0();if(!ios||!(navigator.standalone||matchMedia('(display-mode:standalone)').matches))return h;const a=screen.width,b=screen.height,t=innerWidth>h?Math.min(a,b):Math.max(a,b);return t>h&&t-h<110?t:h},tam=()=>{if(boy()>h0()+8)document.documentElement.classList.add('uzun');else document.documentElement.classList.remove('uzun')},
+yaz=()=>{document.documentElement.style.setProperty('--ek',boy()+'px');tam()};try{Object.defineProperty(window,'innerHeight',{configurable:true,get:boy})}catch{}yaz();addEventListener('resize',yaz);addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)});addEventListener('orientationchange',()=>setTimeout(()=>dispatchEvent(new Event('resize')),350))})()</script></head><body>
 <canvas id="c"></canvas><div id="oyun"></div><div id="ev" hidden></div><button id="geri" class="yb" hidden aria-label="Geri"></button>
 <div id="yukle"><img src="img/ikon-512.png" alt=""></div>
 <script type="module" src="src/ana.js"></script></body></html>
