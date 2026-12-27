@@ -48,6 +48,9 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 - Kahraman: `tools/kahraman_heykel.py` → `tools/hayvan_paketle.mjs` → `mdl/kahramanlar.bin`; yüz ve malzeme `src/kahraman_model.js`, hareketler `mdl/kr_iskelet.glb`.
 - Oyunlar adları eskisi gibi kullanır (`esya('orman/Tree_1_A_Color1')`, `model('araba/police')`, `hayvan('fox')`); üretimi `motor.js` yapar.
 
+## Yayından önce
+- Uygulamayı güvenlik kuralı (CSP) açıkken bir kez aç; test tarayıcısında `bypass_csp` kullanma. Model çözücü WebAssembly olduğu için `index.html` içindeki `'wasm-unsafe-eval'` kalmalı.
+
 ## Ekran kuralları
 
 - Çocuk ekranında açıklama cümlesi yok. Öğretme `ipucu(...)` ile: hareket eden el ve ses.

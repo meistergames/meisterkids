@@ -55,6 +55,7 @@ function panel(){const p=pen('gauge','<div class="pa"></div>'),a=p.querySelector
 /* ---------- açılış ---------- */
 addEventListener('contextmenu',e=>e.preventDefault());addEventListener('gesturestart',e=>e.preventDefault());let sd=0;addEventListener('touchend',e=>{const t=Date.now();if(t-sd<320&&!e.target.closest('button,input,.pen'))e.preventDefault();sd=t},{passive:false});
 document.addEventListener('pointerdown',()=>{Ses.sesAc();if(!ad)Ses.muzik('menu')},{once:true});
+/* önce çevrimdışı katman: açılış bozulsa bile düzeltilmiş sürüm inince sayfa kendini yeniler */
+if('serviceWorker'in navigator&&location.protocol==='https:'){const es=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(es&&!window.hazir)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 (async()=>{document.documentElement.lang=kayit.dil;await Promise.all([getir('parkur','arac','hayvan'),document.fonts.load('800 40px Baloo','Aağış1')]);if(!kayit.cocuk.length)kayit.cocuk.push(yeni());await evCiz();await dokuBekle();yukle(false);window.hazir=1;window.ac=ac;window.motor={tik,sim:adimla,dur,T,R,S,cam};
- if(!ben().ad&&!window.__dur)cocukKur(ben(),evCiz);else if(kayit.cocuk.length>1&&!window.__dur)kimsin();
- if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')})();
+ if(!ben().ad&&!window.__dur)cocukKur(ben(),evCiz);else if(kayit.cocuk.length>1&&!window.__dur)kimsin();})();
