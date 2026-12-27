@@ -1,6 +1,6 @@
 /* ---------- ANA: açılış, oyun listesi, süre, ebeveyn paneli ---------- */
-import {T,R,K,kalite,boyut,getir,bosalt,foto,dongu,dur,tik,sim as adimla,dokuBekle,S,cam} from './motor.js';
-import {kayit,yaz,ben,yeni,bugun,L} from './kayit.js';import * as Ses from './ses.js';import {OYUN} from './oyunlar.js';import {$,el,kat,img,ikon,tikla,yuzen,olay,sim,dugme,logo} from './ui.js';import {evAc,evKapat} from './evsahne.js';
+import {T,R,K,kalite,boyut,getir,bosalt,foto,dongu,dur,tik,sim as adimla,dokuBekle,ilkKare,S,cam} from './motor.js';
+import {kayit,yaz,ben,yeni,bugun,L} from './kayit.js';import * as Ses from './ses.js';import {OYUN} from './oyunlar.js';import {$,el,kat,img,ikon,tikla,yuzen,olay,sim,dugme,logo} from './ui.js';import {evAc,evKapat,adalariHazirla} from './evsahne.js';
 const AV=['fox','cat','panda','bunny','lion','penguin','monkey','koala','dog','tiger','elephant','bee'],av=n=>ikon('hayvan/animal-'+n,{don:-.35,b:160,s:1.04});
 let acik=null,ad='',ev=$('#ev'),geri=$('#geri');
 geri.innerHTML=sim('house');
@@ -8,7 +8,7 @@ const yuk=$('#yukle'),yukle=(v,k)=>{if(k){const o=OYUN.find(q=>q.id===k);yuk.sty
 kalite(kayit.kalite||(Math.min(screen.width,screen.height)<700?2:3));
 
 const AND=/android/i.test(navigator.userAgent),kurulu=()=>matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone;
-export async function ac(k){if(suresi()<=0&&!muaf)return bitti();Ses.sesAc();if(AND&&!document.fullscreenElement&&!kurulu())document.documentElement.requestFullscreen?.().catch(()=>{});yukle(true,k);await new Promise(r=>setTimeout(r,window.__dur?0:420));evKapat();ev.hidden=true;geri.hidden=false;try{const m=await import(`./${k}.js`);acik=m;ad=k;history.pushState({k},'');await m.baslat();await dokuBekle()}catch(e){console.error(e);kapat();yukle(false);olay('arrow-clockwise','#ff9a7a','',navigator.onLine?L('Açılamadı, tekrar dene','Fehler, nochmal versuchen'):L('Bunun için internet lazım','Dafür brauchst du Internet'));return}yukle(false)}
+export async function ac(k){if(suresi()<=0&&!muaf)return bitti();Ses.sesAc();if(AND&&!document.fullscreenElement&&!kurulu())document.documentElement.requestFullscreen?.().catch(()=>{});yukle(true,k);await new Promise(r=>setTimeout(r,window.__dur?0:420));evKapat();ev.hidden=true;geri.hidden=false;try{const m=await import(`./${k}.js`);acik=m;ad=k;history.pushState({k},'');await m.baslat();await dokuBekle();await ilkKare()}catch(e){console.error(e);kapat();yukle(false);olay('arrow-clockwise','#ff9a7a','',navigator.onLine?L('Açılamadı, tekrar dene','Fehler, nochmal versuchen'):L('Bunun için internet lazım','Dafür brauchst du Internet'));return}yukle(false)}
 function kapat(){try{acik?.bitir?.()}catch(e){console.error(e)}acik=null;ad='';window.speechSynthesis?.cancel();bosalt();kat.className='';kat.replaceChildren();geri.hidden=true;evCiz();Ses.muzik('menu')}
 const evegit=()=>{if(acik)history.state?.k?history.back():kapat()};
 /* geri tuşu oyunu kapatıp ana ekrana döner, ana ekranda uygulamadan çıkarmaz */
@@ -57,5 +57,5 @@ addEventListener('contextmenu',e=>e.preventDefault());addEventListener('gestures
 document.addEventListener('pointerdown',()=>{Ses.sesAc();if(!ad)Ses.muzik('menu')},{once:true});
 /* önce çevrimdışı katman: açılış bozulsa bile düzeltilmiş sürüm inince sayfa kendini yeniler */
 if('serviceWorker'in navigator&&location.protocol==='https:'){const es=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(es&&!window.hazir)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
-(async()=>{document.documentElement.lang=kayit.dil;await Promise.all([getir('parkur','arac','hayvan'),document.fonts.load('800 40px Baloo','Aağış1')]);if(!kayit.cocuk.length)kayit.cocuk.push(yeni());await evCiz();await dokuBekle();yukle(false);window.hazir=1;window.ac=ac;window.motor={tik,sim:adimla,dur,T,R,S,cam};
+(async()=>{document.documentElement.lang=kayit.dil;await Promise.all([getir('parkur','arac','hayvan'),document.fonts.load('800 40px Baloo','Aağış1')]);if(!kayit.cocuk.length)kayit.cocuk.push(yeni());await evCiz();if(!window.__pisir)await adalariHazirla();await dokuBekle();yukle(false);window.hazir=1;window.ac=ac;window.motor={tik,sim:adimla,dur,T,R,S,cam};
  if(!ben().ad&&!window.__dur)cocukKur(ben(),evCiz);else if(kayit.cocuk.length>1&&!window.__dur)kimsin();})();

@@ -4,6 +4,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
+import {hazirYukle,geometri,dugum} from './paket3b.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 export {T,skClone};
 
@@ -30,27 +31,30 @@ export function isle(m,{bend=true,rim=1,gece=0}={}){
  const k='mk'+bend+rim+gece+(m.userData.ek||'');m.customProgramCacheKey=()=>k;return m}
 
 /* ---------- model paketleri ---------- */
+/* pişmiş paketteki malzeme adı -> malzeme */
+const UR={},sarO=(m,o)=>isle(m,o||{}),malzemeler=l=>{const m=l.map(k=>{const i=k.indexOf('/');return UR[k.slice(0,i)].malzeme(k.slice(i+1),sarO)});return m.length>1?m:m[0]},urYukle=async()=>{if(UR.esya)return;[UR.araba,UR.doga,UR.esya]=await Promise.all([import('./araba_motor.js'),import('./doga_motor.js'),import('./esya_motor.js')])};
 /* arabalar, ağaçlar, bulut ve altın hazır kutu model değil: araba_motor.js ve doga_motor.js üretir, pakete aynı adla konur */
 const URET={araba:['firetruck','tractor','tractor-shovel','race','police','ambulance','garbage-truck','suv-luxury','vehicle-monster-truck','vehicle-drag-racer'],arac:['vehicle-truck-red','vehicle-truck-green','vehicle-truck-yellow','vehicle-truck-purple','vehicle-motorcycle','cloud','coin'],sehir:['car_taxi','car_police','car_sedan','car_hatchback','car_stationwagon'],orman:null};
 const EM=()=>import('./esya_motor.js'),EP=['sehir','parkur','bayram','yemek','ev','banyo','kazi'];
 async function esyaUret(n,g){const E=await EM();for(const y of E.ADLAR)if(y.startsWith(n+'/'))Object.defineProperty(g.ad,y.slice(n.length+1),{configurable:true,enumerable:true,get(){const k=E.yap(y,(m,o)=>isle(m,o||{}));k.updateMatrixWorld(true);return k}})}
 async function uret(n,g){if(!(n in URET))return;const[A,D]=await Promise.all([import('./araba_motor.js'),import('./doga_motor.js')]),d=new Set(D.ADLAR);for(const a of URET[n]||D.ADLAR.filter(a=>/_/.test(a)).map(a=>a+'_Color1')){const y=a.replace('_Color1','');Object.defineProperty(g.ad,a,{configurable:true,enumerable:true,get(){const k=d.has(y)?D.doga(y,m=>isle(m,{})):A.arac(a,m=>isle(m,{}));k.updateMatrixWorld(true);return k}})}}
 const yuk=new GLTFLoader(),paket={},parca={};
-export const P=n=>paket[n];
+export const P=n=>paket[n];/* tools/pisir.js için */export const uretilen=async n=>{await getir(n);const g=paket[n].ad;return Object.keys(g).filter(k=>Object.getOwnPropertyDescriptor(g,k).get)},ham=y=>bul(y);
 let ISK;const kahraman=async n=>(await import('./kahraman_model.js')).kahramanPaket(n,await(ISK??=yuk.loadAsync('mdl/kr_iskelet.glb')));
 export async function getir(...ad){if(ad.includes('hayvan')){ad=ad.filter(a=>a!=='hayvan');HM??=await import('./hayvan_model.js');await HM.hayvanYukle()}await Promise.all(ad.map(n=>paket[n]||(paket[n]=0,(/^kr_(sovalye|buyucu|dagci|gezgin)$/.test(n)?kahraman(n.slice(3)):['orman','araba','arac','sehir','parkur','yemek','ev'].includes(n)?Promise.resolve({scene:new T.Group(),animations:[]}):yuk.loadAsync('mdl/'+n+'.glb')).then(async g=>{
  g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;if(g.hazir)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.envMapIntensity=.55;if(m.map)m.map.anisotropy=4;m.metalness=Math.min(m.metalness,.1);m.roughness=Math.max(m.roughness,.45);isle(m,{gece:n==='sehir'?1:0})})}});
- g.scene.updateMatrixWorld(true);g.ad={};g.scene.children.forEach(c=>g.ad[c.name.replace(/[\s.]/g,'_')]=c);await uret(n,g);if(EP.includes(n))await esyaUret(n,g);paket[n]=g}).catch(e=>{delete paket[n];throw e}))));
+ g.scene.updateMatrixWorld(true);g.ad={};g.scene.children.forEach(c=>g.ad[c.name.replace(/[\s.]/g,'_')]=c);if(n in URET||EP.includes(n)){await Promise.all([hazirYukle(n),urYukle()]);await uret(n,g);if(EP.includes(n))await esyaUret(n,g)}paket[n]=g}).catch(e=>{delete paket[n];throw e}))));
  while(ad.some(n=>!paket[n]))await new Promise(r=>setTimeout(r,30))}
 const bul=y=>{const[p,n]=y.split('/'),g=paket[p]?.ad[n];if(!g)throw Error('model yok: '+y);return g};
 /* hareketli parçaları olan kopya (araba, hayvan) */
-export const model=(y,s=1)=>{if(y.startsWith('hayvan/animal-'))return HM.duran(y.slice(14),s);const g=bul(y).clone(true);g.position.set(0,0,0);const o=new T.Group();o.add(g);o.scale.setScalar(s);return o};
+export const model=(y,s=1)=>{if(y.startsWith('hayvan/animal-'))return HM.duran(y.slice(14),s);const o=new T.Group(),d=dugum(y);let g;if(d){g=new T.Group();const me=(k,p)=>{const q=parca[k]??=(()=>{const q=geometri(k);return{geo:q.geo,mat:malzemeler(q.ad)}})(),m=new T.Mesh(q.geo,q.mat);m.castShadow=m.receiveShadow=true;p.add(m)};const yn=new T.Group();yn.rotation.y=-Math.PI/2;g.add(yn);me(y+'#g',yn);d.t.forEach(([ad,k,ps,ry])=>{const p=new T.Group();p.name=ad;p.position.set(...ps);ry.forEach(r=>{const f=new T.Group();f.name='ic';f.rotation.y=r;me(y+'#t'+k,f);p.add(f)});g.add(p)})}else if(paket[y.split('/')[0]]&&hazirVar(y)){g=esya(y)}else{g=bul(y).clone(true);g.position.set(0,0,0)}o.add(g);o.scale.setScalar(s);return o};
 /* tek parça geometri: çok sayıda çizilen eşyalar için */
-export function tek(y){if(parca[y])return parca[y];const g=bul(y),inv=g.matrixWorld.clone().invert(),by=new Map();
+const hazirVar=y=>parca[y]?.hz||!!tekHazir(y),tekHazir=y=>{const q=geometri(y);return q&&(parca[y]={geo:q.geo,mat:malzemeler(q.ad),hz:1})};
+export function tek(y){if(parca[y])return parca[y];{const q=tekHazir(y);if(q)return q}const g=bul(y),inv=g.matrixWorld.clone().invert(),by=new Map();
  g.traverse(o=>{if(!o.isMesh)return;let q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone(),n=new T.BufferGeometry();
   for(const k of['position','normal','uv',...(o.material.vertexColors?['color']:[]),...(q.attributes.w?['w']:[])]){const a=q.attributes[k];if(!a)continue;const f=new Float32Array(a.count*a.itemSize);for(let i=0;i<a.count;i++)for(let c=0;c<a.itemSize;c++)f[i*a.itemSize+c]=a.getComponent(i,c);n.setAttribute(k,new T.BufferAttribute(f,a.itemSize))}
   n.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));by.has(o.material)?by.get(o.material).push(n):by.set(o.material,[n])});
- /* parçaların nitelikleri aynı olsun (araba boyası 'w', renkler) */{const hp=[...by.values()].flat();for(const[k,z,d]of[['color',3,1],['w',1,-1]])if(hp.some(g=>g.attributes[k]))hp.forEach(g=>{if(!g.attributes[k])g.setAttribute(k,new T.BufferAttribute(new Float32Array(g.attributes.position.count*z).fill(d),z))})}
+ /* parçaların nitelikleri aynı olsun (araba boyası 'w', renkler) */{const hp=[...by.values()].flat();for(const[k,z,d]of[['uv',2,0],['color',3,1],['w',1,-1]])if(hp.some(g=>g.attributes[k]))hp.forEach(g=>{if(!g.attributes[k])g.setAttribute(k,new T.BufferAttribute(new Float32Array(g.attributes.position.count*z).fill(d),z))})}
  const ge=[],ma=[];for(const[m,l]of by){ge.push(l.length>1?mergeGeometries(l):l[0]);ma.push(m)}
  const geo=ge.length>1?mergeGeometries(ge,true):ge[0];geo.computeBoundingSphere();geo.computeBoundingBox();return parca[y]={geo,mat:ma.length>1?ma:ma[0]}}
 export const esya=(y,s=1)=>{const p=tek(y),m=new T.Mesh(p.geo,p.mat);m.castShadow=m.receiveShadow=true;Array.isArray(s)?m.scale.set(...s):m.scale.setScalar(s);return m};
@@ -139,6 +143,21 @@ function dn(t){requestAnimationFrame(dn);if(!adim||dur.v||document.hidden||windo
 requestAnimationFrame(dn);
 
 /* ---------- model fotoğrafı: ikonlar ve hafıza kartları ---------- */
+/* küçük resimler yayından önce çekilir (tools/pisir.py -> img/h). Listede yoksa anında çekilir */
+import HR from './hazir_resim.js';
+const rk=(y,o)=>o?.ad||y+(o?JSON.stringify(o):''),rYol=k=>!globalThis.__pisir&&HR.includes(k)?'img/h/'+HR.indexOf(k)+'.webp':null,cekR=(y,o,k)=>{const c=foto(typeof y==='function'?y():y,o);if(globalThis.__pisir)(globalThis.__ik??={})[k]=c.toDataURL('image/webp',.93);return c};
+export const fotoHazir=k=>rYol(k);
+export const fotoUrl=(y,o)=>{const k=rk(y,o);return rYol(k)||cekR(y,o,k).toDataURL()};
+export const fotoCiz=(y,o,f)=>{const k=rk(y,o),u=rYol(k);if(!u)return f(cekR(y,o,k));const i=new Image();bekD.push(new Promise(ok=>{i.onload=()=>{f(i);ok()};i.onerror=()=>{f(cekR(y,o,k));ok()}}));i.src=u};
+/* yükleme perdesi arkasında bir kez çizdirir: gölgelendirici derleme ve karta yükleme oyuna kalmaz */
+export async function isit(l,ayri=true){if(window.__dur&&!window.__isit)return;const g=l.filter(Boolean),es=g.map(o=>[o,o.parent,o.visible]),ek=[];const bek=()=>new Promise(k=>requestAnimationFrame(k));
+ g.forEach(o=>{if(!o.parent)S.add(o);o.visible=true;o.traverse(q=>{if(q.isMesh&&q.frustumCulled){q.frustumCulled=false;ek.push(q)}})});const e=R.getRenderTarget();if(K.q>1){R.toneMapping=T.NoToneMapping;R.setRenderTarget(A)}let d;try{d=R.compileAsync(S,cam)}catch{}R.setRenderTarget(e);try{await d}catch{}
+ if(ayri)for(const o of g){g.forEach(q=>q.visible=q===o);ciz();await bek()}else{ciz();await bek()}
+ es.forEach(([o,p,v])=>{if(!p)S.remove(o);o.visible=v});ek.forEach(q=>q.frustumCulled=true)}
+/* tek tek çizilen (t) ve çoğaltılan (c) eşyaları hazırlar */
+export const isitAd=(t,c=[])=>{const a=new T.Group();for(const n of new Set(t))try{a.add(esya(n,.01))}catch(e){console.error(e)}for(const n of new Set(c))try{a.add(coklu(n,[[0,0,0,.01]]))}catch(e){console.error(e)}return isit([a])};
+/* oyun açılınca ilk iki kare perde arkasında çizilir */
+export const ilkKare=()=>window.__dur?0:new Promise(k=>{let n=0;const f=()=>++n>3||!adim?k():requestAnimationFrame(f);requestAnimationFrame(f)});
 export const foto=(y,{b=192,don=-.5,yuk=.28,s=1.1,kutu=null}={})=>{const o=y.isObject3D?y:model(y),sc=new T.Scene();sc.environment=env;sc.environmentIntensity=.35;const l=new T.DirectionalLight(0xfff4e0,2.1);l.position.set(-3,5,5);const l2=new T.DirectionalLight(0x9fc8ff,.9);l2.position.set(4,1,-3);o.rotation.y=don;sc.add(o,l,l2,new T.HemisphereLight(0xffffff,0xc8b8e8,.45));o.updateMatrixWorld(true);
  const bx=kutu||new T.Box3().setFromObject(o),c=bx.getCenter(new T.Vector3()),z=bx.getSize(new T.Vector3()),h=Math.max(z.x,z.y,z.z*.6)*.5*s,k=new T.OrthographicCamera(-h,h,h,-h,.1,100);k.position.set(c.x,c.y+20*yuk,c.z+20);k.lookAt(c);
  const n=b*2,rt=new T.WebGLRenderTarget(n,n,{samples:4,colorSpace:T.SRGBColorSpace}),bend=U.uBend.value.clone(),tm=R.toneMapping,ex=R.toneMappingExposure,ge=U.uGece.value,rm=U.uRim.value.clone();U.uGece.value=0;U.uBend.value.set(0,0);U.uRim.value.set(1,1,1);R.toneMapping=T.NoToneMapping;R.setRenderTarget(rt);R.setClearColor(0,0);R.clear();R.render(sc,k);const d=new Uint8Array(n*n*4);R.readRenderTargetPixels(rt,0,0,n,n,d);R.setRenderTarget(null);R.toneMapping=tm;R.toneMappingExposure=ex;U.uBend.value.copy(bend);U.uGece.value=ge;U.uRim.value.copy(rm);rt.dispose();

@@ -1,13 +1,14 @@
 /* ---------- KOŞU: üç şeritli sonsuz koşu ---------- */
-import {T,S,cam,sahne,getir,esya,model,karakter,tek,hava,HAVA,dongu,fx,U,golgeYeri,Parca,yagis,zemin,yazi,temas,lerp,sinir,ras,sec,boyutta,isle,K,R,saat,kar,foto} from './motor.js';
+import {T,S,cam,sahne,getir,esya,model,karakter,tek,hava,HAVA,dongu,fx,U,golgeYeri,Parca,yagis,zemin,yazi,temas,lerp,sinir,ras,sec,boyutta,isle,K,R,saat,kar,foto,isit,isitAd} from './motor.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {el,kat,img,sonuc,rekor,secici,ipucu,yuzen,tikla,olay,logo,isinlar,rekorH,sim} from './ui.js';import * as Ses from './ses.js';import {ben,L} from './kayit.js';
 const SW=2.5,UZ=30;/* şerit genişliği, parça uzunluğu */
 export const KAR=[{id:'sofia',ad:'Sofia',s:1.28,run:'Run',jump:'Jump',idle:'Idle'},{id:'robo',ad:'Robo',s:1.55,run:'Run',jump:'Jump',idle:'Idle',roll:'Flip',win:'VictorySign',fiyat:40},{id:'gezgin',ad:L('Gezgin','Wanderer'),s:1,fiyat:80},{id:'dagci',ad:L('Dağcı','Bergsteiger'),s:.98,fiyat:120},{id:'sovalye',ad:L('Şövalye','Ritter'),s:.95,fiyat:180},{id:'buyucu',ad:L('Büyücü','Zauberer'),s:.9,fiyat:260}].map(k=>({run:'Running_A',jump:'Jump_Idle',idle:'Idle',roll:k.id==='sofia'?null:'Dodge_Forward',win:'Cheer',...k}));
 /* bölge: gün, zemin, kenar dizilişi */
 const BOL=[{ad:'sehir',h:'gunduz'},{ad:'orman',h:'orman'},{ad:'aksam',h:'aksam'},{ad:'kar',h:'kar',yag:'kar'},{ad:'gece',h:'gece'},{ad:'yagmur',h:'gece',yag:'yagmur'}];
-const g0=new Map();
-function birles(l){const by=new Map(),m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();for(const[n,x,y,z,s=1,r=0]of l){const p=tek(n),mm=Array.isArray(p.mat)?p.mat:[p.mat];const g=p.geo.clone();g.applyMatrix4(m.compose(new T.Vector3(x,y,z),q.setFromEuler(e.set(0,r,0)),Array.isArray(s)?new T.Vector3(...s):new T.Vector3(s,s,s)));const gr=g.groups.slice();g.clearGroups();(mm.length>1?gr:[{start:0,count:g.attributes.position.count,materialIndex:0}]).forEach(q=>{const h=new T.BufferGeometry();for(const a in g.attributes){const z=g.attributes[a];h.setAttribute(a,new T.BufferAttribute(z.array.slice(q.start*z.itemSize,(q.start+q.count)*z.itemSize),z.itemSize))}const m=mm[q.materialIndex];by.has(m)?by.get(m).push(h):by.set(m,[h])})}
+const g0=new Map(),ort={};
+import {grupAl} from './paket3b.js';
+function birles(l){const by=new Map(),m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();for(const[n,x,y,z,s=1,r=0]of l){const p=tek(n);p.gr??=(()=>{const mm=[].concat(p.mat),g=p.geo;return(g.groups.length?g.groups:[{start:0,count:(g.index||g.attributes.position).count,materialIndex:0}]).map(q=>[mm[q.materialIndex],grupAl(g,q.start,q.count)])})();m.compose(new T.Vector3(x,y,z),q.setFromEuler(e.set(0,r,0)),Array.isArray(s)?new T.Vector3(...s):new T.Vector3(s,s,s));p.gr.forEach(([k,q])=>{const h=q.clone().applyMatrix4(m);by.has(k)?by.get(k).push(h):by.set(k,[h])})}
  const o=new T.Group();for(const[k,v]of by){const h=new T.Mesh(mergeGeometries(v),k);h.castShadow=h.receiveShadow=true;o.add(h)}return o}
 const duz=(w,l,mt,y,x=0)=>{const h=new T.Mesh(new T.PlaneGeometry(w,l).rotateX(-Math.PI/2),mt);h.position.set(x,y,-l/2);h.receiveShadow=true;return h};
 const karM=()=>isle(new T.MeshStandardMaterial({color:0xd3def0,roughness:.7}),{rim:.5});
@@ -20,11 +21,13 @@ function parcaYap(b,v){const k=b.ad+v;if(g0.has(k))return g0.get(k).clone();cons
   for(const s of[-1,1]){for(let i=0;i<9;i++)l.push(['orman/'+ag[R(1)*ag.length|0]+'_Color1',s*(7+R(2)*3+(i%3)*5.5),0,-1.5-i*3.2,.95+R(3)*.5,R(4)*6]);
    if(b.ad==='orman'){for(let i=0;i<6;i++)l.push(['orman/'+['Bush_1_C','Bush_2_C','Rock_1_D','Rock_3_J','Grass_1_C','Grass_2_C'][i]+'_Color1',s*(5+R(5)*1.2),0,-3-i*4.6,1+R(6)*.4,R(7)*6])}
    else{l.push(['bayram/snowman_'+(R(5)>.5?'A':'B'),s*5.8,0,-6-R(6)*4,.95,-s*.8],['bayram/lantern_decorated',s*4.9,0,-15,.85],['bayram/christmas_tree_decorated',s*6.6,0,-22,1.05],['bayram/present_D_yellow',s*5.1,0,-20.5,1],['bayram/present_A_red',s*5.5,0,-24.3,1.3],['orman/Rock_1_D_Color1',s*5.4,0,-28,1])}}}
- const ry=[];if(b.ad!=='orman')for(const x of[-1,0,1])for(let i=0;i<UZ/5;i++)ry.push(['bayram/tracks_straight',x*SW,.0,-2.5-i*5,[3.9,2.2,5]]);const r=birles(ry.length?ry:[['orman/Rock_2_A_Color1',4.5,0,-3]]),d=birles(l);r.traverse(q=>q.castShadow=false);o.add(r,d);g0.set(k,o);return o.clone()}
+ const ry=[];if(b.ad!=='orman')for(const x of[-1,0,1])for(let i=0;i<UZ/5;i++)ry.push(['bayram/tracks_straight',x*SW,.0,-2.5-i*5,[3.9,2.2,5]]);const r=birles(ry.length?ry:[['orman/Rock_2_A_Color1',4.5,0,-3]]),d=(ort[sh?'sh'+v:k]??=birles(l)).clone();r.traverse(q=>q.castShadow=false);o.add(r,d);g0.set(k,o);return o.clone()}
 const ODUL=['altin','miknatis','ucus','can'],odT={};
 const odulT=n=>{if(odT[n])return odT[n];const t=new T.CanvasTexture(foto({altin:'arac/coin',miknatis:'parkur/power_blue',ucus:'parkur/spring_pad_red',can:'parkur/heart_red'}[n],{b:256,don:-.3}));t.colorSpace=T.SRGBColorSpace;return odT[n]=t};
 let bitirF=[];
-export async function baslat(){await getir('sehir','parkur','orman','bayram','arac',...KAR.map(k=>'kr_'+k.id));Ses.muzik('kosu');vitrin()}
+let hazirlandi=0;
+export async function baslat(){await getir('sehir','parkur','orman','bayram','arac',...KAR.map(k=>'kr_'+k.id));Ses.muzik('kosu');for(const b of BOL)for(let i=0;i<3;i++)parcaYap(b,i);vitrin();ODUL.forEach(odulT);
+ const P=['barrier_2x1x1_red','barrier_2x1x1_yellow','barrier_2x1x2_blue','pillar_2x2x4','spring_pad_red','heart_red','power_blue','diamond_blue','arch_wide_blue','arch_wide_yellow','arch_wide_red','platform_slope_4x6x4_blue','platform_slope_4x6x4_red','platform_slope_4x6x4_yellow'].map(n=>'parkur/'+n);if(!hazirlandi){hazirlandi=1;await isit([...g0.values()],false);await isitAd([...P,'arac/coin','bayram/train_locomotive','bayram/train_wagon',...['taxi','police','sedan','hatchback','stationwagon'].map(n=>'sehir/car_'+n)])}}
 export function bitir(){bitirF.forEach(f=>f());bitirF=[];fx.hiz=0;g0.forEach(o=>o.traverse(q=>q.geometry?.dispose()));g0.clear()}
 const kamF=()=>{const d=innerWidth<innerHeight;cam.fov=d?66:52;cam.updateProjectionMatrix();return d};
 function vitrin(){bitirF.forEach(f=>f());bitirF=[];sahne({hava:'gunduz',golge:15,sis:[55,150],egim:[0,.0011]});const dik=kamF();for(let i=0;i<4;i++){const p=parcaYap(BOL[0],i%3);p.position.z=6-i*UZ;S.add(p)}

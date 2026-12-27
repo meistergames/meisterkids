@@ -19,6 +19,8 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - name: Hazır modeller güncel mi
+        run: test "$(cat src/araba_motor.js src/doga_motor.js src/esya_motor.js | sha256sum | cut -d' ' -f1)" = "$(cat mdl/pisir.txt)" || { echo 'Model kaynağı değişmiş, tools/pisir.py çalıştır'; exit 1; }
       - name: Siteyi hazırla
         run: |
           mkdir site && cp -r index.html manifest.webmanifest sw.js LISANSLAR.md src lib mdl snd tex font img turbino site/

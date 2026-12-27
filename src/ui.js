@@ -1,10 +1,10 @@
 /* ---------- ARAYÜZ yardımcıları ----------
    Kural: çocuk ekranında açıklama cümlesi yok. Anlatım = el hareketi (ipucu) + ses. Düğmeler simge (simge.js). */
-import {foto,K,T,S} from './motor.js';import {kayit,ben,yaz,L,yildizVer} from './kayit.js';import * as Ses from './ses.js';import {sim} from './simge.js';
+import {fotoUrl,K,T,S} from './motor.js';import {kayit,ben,yaz,L,yildizVer} from './kayit.js';import * as Ses from './ses.js';import {sim} from './simge.js';
 export {sim};
 export const $=s=>document.querySelector(s);export const kat=$('#oyun');
 export const el=(h,p=kat)=>{const t=document.createElement('template');t.innerHTML=h.trim();const e=t.content.firstElementChild;p?.append(e);return e};
-const ik={};export const ikon=(y,o)=>ik[y+(o?JSON.stringify(o):'')]??=foto(y,o).toDataURL('image/png');
+const ik={};export const ikon=(y,o)=>ik[y+(o?JSON.stringify(o):'')]??=fotoUrl(y,o);
 export const IK={yildiz:()=>ikon('parkur/star_yellow',{don:-.25}),altin:()=>ikon('arac/coin',{don:-.4}),kalp:()=>ikon('parkur/heart_red',{don:-.3}),simsek:()=>ikon('parkur/power_yellow',{don:-.3}),elmas:()=>ikon('parkur/diamond_blue')};
 export const img=(k,c='ik')=>`<img class="${c}" src="${IK[k]?IK[k]():ikon(k)}" alt="" draggable="false">`;
 export const tikla=(e,f)=>{e.addEventListener('click',v=>{v.stopPropagation();Ses.sesAc();Ses.cal('tik',{v:.5});f(v)});return e};

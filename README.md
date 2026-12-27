@@ -48,6 +48,11 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 - Kahraman: `tools/kahraman_heykel.py` → `tools/hayvan_paketle.mjs` → `mdl/kahramanlar.bin`; yüz ve malzeme `src/kahraman_model.js`, hareketler `mdl/kr_iskelet.glb`.
 - Oyunlar adları eskisi gibi kullanır (`esya('orman/Tree_1_A_Color1')`, `model('araba/police')`, `hayvan('fox')`); üretimi `motor.js` yapar.
 
+## Akıcılık kuralları
+- Telefonda model hesaplanmaz: `araba_motor.js`, `doga_motor.js` ya da `esya_motor.js` değişince `python3 tools/pisir.py <yerel adres> <meshoptimizer klasörü>` çalıştır. `mdl/h_*.bin` (modeller) ve `img/h` (küçük resimler) yenilenir; unutulursa yayın durur.
+- Yeni ada kendiliğinden açılışta hazırlanır. Oyunda sonradan beliren eşyaları `baslat` içinde `isitAd([...])` ile yükleme perdesi arkasında hazırla.
+- Oyun sırasında `foto()` çağırma, `fotoUrl` ya da `fotoCiz` kullan.
+
 ## Yayından önce
 - Uygulamayı güvenlik kuralı (CSP) açıkken bir kez aç; test tarayıcısında `bypass_csp` kullanma. Model çözücü WebAssembly olduğu için `index.html` içindeki `'wasm-unsafe-eval'` kalmalı.
 

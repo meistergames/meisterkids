@@ -1,5 +1,5 @@
 /* ---------- KARTOPU ARENASI: 3'e 3 takım oyunu. Yıldızları topla, kendi bayrağına götür. Silah yok: kartopu, su balonu, domates ---------- */
-import {T,S,cam,sahne,getir,esya,karakter,coklu,tek,dongu,fx,golgeYeri,Parca,zemin,isle,temas,lerp,sinir,ras,sec,kar,boyutta,yagis,K,cv} from './motor.js';
+import {T,S,cam,sahne,getir,esya,karakter,coklu,tek,dongu,fx,golgeYeri,Parca,zemin,isle,temas,lerp,sinir,ras,sec,kar,boyutta,yagis,K,cv,isitAd} from './motor.js';
 import {el,img,sonuc,secici,ipucu,yuzen,tikla,kat,olay,logo,isinlar,guc,sim} from './ui.js';import * as Ses from './ses.js';import {ben,L,yaz} from './kayit.js';
 /* can, hız, menzil, güç, n: aynı anda atılan, yay: açılma, mer: mermi, ata: duvar üstünden atar, sup: özel hareket */
 export const KAH=[
@@ -14,7 +14,8 @@ const HAR=[{ad:L('Bahçe','Garten'),h:'gunduz',ze:['grass',0xe8ffc4,0xc9ee9a],du
  {ad:L('Kar Meydanı','Schneeplatz'),h:'kar',ze:[null,0xc6d6ec,0xb4c8e4],du:['bayram/karyigin','bayram/snowman_A','bayram/buz','bayram/present_D_yellow','bayram/gingerbread_house_decorated'],kar:1,m:['.............','.............','.#..b...b..#.','.#.........#.','...b##.##b...','.............','#.bb.....bb.#','...#.....#...','...#..b..#...','.......b.....']},
  {ad:L('Akşam Parkı','Abendpark'),h:'aksam',ze:['grass',0xe6d8a0,0xcfc084],du:['parkur/cit','parkur/saman','parkur/fici'],m:['.............','.............','...#.....#...','bb.#.....#.bb','b...........b','...##b.b##...','.............','.#..b...b..#.','.#.........#.','.....#.#.....']}];
 const C=2,G=13;let bt=[],b;
-export async function baslat(){b=ben();await getir('parkur','orman','bayram','yemek',...KAH.map(k=>'kr_'+k.id));Ses.muzik('kosu');vitrin()}
+let hazirlandi=0;
+export async function baslat(){b=ben();await getir('parkur','orman','bayram','yemek',...KAH.map(k=>'kr_'+k.id));Ses.muzik('kosu');vitrin();if(!hazirlandi){hazirlandi=1;await isitAd(['yemek/food_ingredient_tomato','parkur/star_yellow','bayram/snowball','parkur/flag_A_red','parkur/flag_A_blue'],[...HAR.flatMap(h=>h.du),...['red','blue','green'].map(n=>'parkur/platform_decorative_2x2x2_'+n),...['Bush_2_C','Tree_4_A','Tree_4_B','Rock_1_D','Tree_1_A','Tree_2_B','Tree_3_B'].map(n=>'orman/'+n+'_Color1')])}}
 export function bitir(){bt.forEach(f=>f());bt=[];fx.hiz=0}
 function vitrin(){bitir();kat.replaceChildren();sahne({hava:'gunduz',golge:9,sis:[30,80],fov:44});cevre(HAR[0],6,6);const is=isinlar(0xfff2a8,{y:1.3,z:-3.5,r:8});let k=null;const l=KAH.map(q=>({...q,fiyat:b.acik['kosu/'+q.id]?0:q.fiyat,acik:guc([['heart',(q.can-70)/90],['sneaker-move',(q.hz-5)/2],['crosshair',(q.men-3)/6.5]])}));
  secici({anahtar:'arena',liste:l,ust:logo(L('Kartopu','Schneeball'),'#ffffff','#7fd0ff'),degis(q){if(k)S.remove(k.o);k=karakter('kr_'+q.id,q.s);k.oyna(q.idle);S.add(k.o)},basla:q=>oyna(KAH.find(a=>a.id===q.id))});

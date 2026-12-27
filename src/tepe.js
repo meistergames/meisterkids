@@ -1,5 +1,5 @@
 /* ---------- TEPE TIRMANIŞI: yandan görünen, fizikli araba oyunu ---------- */
-import {kar,T,S,cam,sahne,getir,esya,model,hayvan,tek,coklu,dongu,fx,golgeYeri,Parca,yagis,doku,isle,lerp,sinir,ras,sec,boyutta,zemin,yazi,K,cv} from './motor.js';
+import {kar,T,S,cam,sahne,getir,esya,model,hayvan,tek,coklu,dongu,fx,golgeYeri,Parca,yagis,doku,isle,lerp,sinir,ras,sec,boyutta,zemin,yazi,K,cv,isit,isitAd} from './motor.js';
 import {el,img,sonuc,rekor,secici,ipucu,yuzen,tikla,olay,logo,isinlar,sim,dugme,guc,yetmez} from './ui.js';import {muze,bul,sayi,kapat as muzeKapat} from './muze.js';import * as Ses from './ses.js';import {ben,L,yaz,yildizVer} from './kayit.js';
 /* arabalar. o: ölçek, ters: model geriye bakıyor, bin: sürücünün yeri [ileri, yukarı, boy], m: güç, t: tutuş, ym: ağırlık merkezi, d: devrilmeye direnç */
 const ARA=[
@@ -18,7 +18,8 @@ const ARA=[
 ].map(a=>({ym:.62,...a,acik:guc([['lightning',(a.m-.8)/.7],['tire',(a.t-.75)/.6]])}));
 const DUN=[{id:'cayir',sm:'tree',rk:['#c8ff7a','#2fae3c'],ad:L('Çayır','Wiese'),h:'orman',g:9.8,mu:1.15,ag:['Tree_1_A','Tree_1_B','Tree_2_B','Tree_3_B','Bush_1_C','Bush_2_C','Rock_1_D','Grass_1_C','Grass_2_C'],ren:0xe2ffb4,top:'grass'},{id:'kar',sm:'snowflake',rk:['#e8f8ff','#4aa0f0'],ad:L('Karlı Dağ','Schneeberg'),h:'kar',g:9.8,mu:.72,ag:['Tree_4_A','Tree_4_B','Tree_4_C','Rock_1_D','Rock_2_C'],ren:0xc4d4ea,top:null,fiyat:60,yag:1},{id:'aksam',sm:'sun-horizon',rk:['#ffd07a','#f0602a'],ad:L('Gün Batımı','Abendrot'),h:'aksam',g:9.8,mu:1.05,ag:['Tree_Bare_1_A','Tree_Bare_2_A','Rock_1_J','Rock_1_D','Rock_3_J','Grass_2_A'],ren:0xe8b070,top:'path',fiyat:120},{id:'ay',sm:'planet',rk:['#c8b0ff','#4a35a8'],ad:L('Ay','Mond'),h:'ay',g:3.6,mu:.95,ag:['Rock_1_D','Rock_3_J','Rock_2_C','Rock_3_E'],ren:0xaab0c0,top:'path',fiyat:200}];
 let temizle=[];
-export async function baslat(){await getir('arac','araba','kazi','orman','parkur','hayvan','bayram');/* anahtar modeli yatık durur, dik çevir */const an=tek('kazi/Key_Gold').geo;if(!an.userData.dik){an.userData.dik=1;an.rotateX(Math.PI/2);an.computeBoundingBox();an.computeBoundingSphere()}Ses.muzik('tepe');garaj()}
+let hazirlandi=0;
+export async function baslat(){await getir('arac','araba','kazi','orman','parkur','hayvan','bayram');/* anahtar modeli yatık durur, dik çevir */const an=tek('kazi/Key_Gold').geo;if(!an.userData.dik){an.userData.dik=1;an.rotateX(Math.PI/2);an.computeBoundingBox();an.computeBoundingSphere()}Ses.muzik('tepe');garaj();if(!hazirlandi){hazirlandi=1;await isitAd([...Object.values(GOM).flatMap(q=>[...q.b,...q.k]).map(q=>q.m).filter(m=>!m.startsWith('h:')),'arac/coin']);await isit(ARA.map(a=>model(a.y,.01)),false)}}
 export function bitir(){muzeKapat();temizle.forEach(f=>f());temizle=[];fx.hiz=0}
 /* arazi: uzaklaştıkça dikleşir */
 const arazi=(tn,ay)=>x=>{const z=Math.max(0,x-8),k=sinir(z/60,0,1),a=1+Math.min(z/420,2.1)*(ay?1.2:1);return k*(Math.sin(x*.085+tn)*1.5*a+Math.sin(x*.19+tn*2.3)*.62*a+Math.sin(x*.41+tn*5)*.16*a+Math.sin(x*.031+tn*.7)*3.1)+z*.012};

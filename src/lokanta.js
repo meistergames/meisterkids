@@ -1,5 +1,5 @@
 /* ---------- MİNİK LOKANTA: siparişi doğru sırayla hazırla ---------- */
-import {T,S,cam,sahne,getir,esya,hayvan,tek,dongu,golgeYeri,Parca,zemin,temas,lerp,sinir,ras,sec,kar,boyutta} from './motor.js';
+import {T,S,cam,sahne,getir,esya,hayvan,tek,dongu,golgeYeri,Parca,zemin,temas,lerp,sinir,ras,sec,kar,boyutta,isitAd} from './motor.js';
 import {el,olay,img,sim,dugme,ikon,sonuc,yuzen,tikla,ipucu,kat} from './ui.js';import * as Ses from './ses.js';import {ben,L,yaz} from './kayit.js';
 const Y='yemek/food_ingredient_';
 /* malzeme: model, ölçek, seviye (ne zaman açılır) */
@@ -9,7 +9,7 @@ const AD={alt:['alt ekmek','unteres Brötchen'],ust:['üst ekmek','oberes Brötc
 const BOL=[[4,1,['b'],1,2],[5,1,['b'],2,3],[6,2,['b'],2,3],[6,2,['b','c'],2,3],[7,2,['b','c'],2,4],[7,2,['b','c','t'],2,3],[8,2,['b','c','t'],3,4],[8,3,['b','c','t'],2,4],[9,3,['b','c','t'],3,4],[10,3,['b','c','t'],3,5]];
 const IS={don:-.4,yuk:.62,s:.86};
 const HY=['fox','bunny','panda','cat','lion','penguin','monkey','koala','dog','tiger','elephant','pig','cow','bee','chick','giraffe','deer','beaver'];
-let f=[];export async function baslat(){await getir('yemek','hayvan','parkur','ev','arac');Ses.muzik('sakin');basla()}
+let f=[];export async function baslat(){await getir('yemek','hayvan','parkur','ev','arac');Ses.muzik('sakin');basla();await isitAd([...Object.values(MA).map(q=>q[0]),'yemek/food_stew'])}
 export function bitir(){f.forEach(q=>q());f=[]}
 function siparis(B){const t=sec(B[2]),n=Math.round(ras(B[3]-.49,B[4]+.49));if(t==='b'){const l=[];while(l.length<n-1){const m=sec(['peynir','marul','domates','sogan','peynir','kofte']);if(l.at(-1)!==m)l.push(m)}return{t,l:['alt','kofte',...l,'ust']}}if(t==='c'){const l=[];while(l.length<n)l.push(sec(['havuc','patates','tomat']));return{t,l:['kase',...l]}}return{t,l:['tabak',...kar([sec(['et','but']),'pure','parca']).slice(0,Math.max(2,Math.min(3,n)))]}}
 function basla(){bitir();kat.replaceChildren();const b=ben();b.sev.lokanta||=1;const bl=b.sev.lokanta,B=BOL[Math.min(bl,BOL.length)-1];sahne({hava:'gunduz',golge:8,sis:[40,90],fov:40});const pr=new Parca(160);S.add(pr.m);
