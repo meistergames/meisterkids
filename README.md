@@ -39,6 +39,13 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 3. `img/i-<id>.webp`: kesme simge. `tools/simge_oyun.js` gerçek modelden üretir.
 4. `src/oyunlar.js`: listeye bir satır, `grup` alanı `eglence` ya da `ogren`.
 
+## Model kuralları
+- Kutu, küp ya da düz çokgenli hazır model kullanılmaz (Kenney "cube pets", düşük çokgenli araba setleri gibi). Mehmet'in ilk isteği buydu.
+- Araba: `src/araba_motor.js` (kavisli gövde, cam, jant, far; yeni tip `carGeo` içine bir blok, `FILO` listesine bir satır).
+- Hayvan: `tools/hayvan_heykel.py` (H sözlüğüne bir satır) → `tools/hayvan_paketle.mjs` → `mdl/hayvanlar.bin`; canlandırma `src/hayvan_model.js`.
+- Ağaç, çalı, ot, kaya, bulut, altın: `src/doga_motor.js` (`YAP` listesi).
+- Oyunlar adları eskisi gibi kullanır (`esya('orman/Tree_1_A_Color1')`, `model('araba/police')`, `hayvan('fox')`); üretimi `motor.js` yapar.
+
 ## Ekran kuralları
 
 - Çocuk ekranında açıklama cümlesi yok. Öğretme `ipucu(...)` ile: hareket eden el ve ses.

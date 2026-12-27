@@ -3,18 +3,18 @@ import {kar,T,S,cam,sahne,getir,esya,model,hayvan,tek,coklu,dongu,fx,golgeYeri,P
 import {el,img,sonuc,rekor,secici,ipucu,yuzen,tikla,olay,logo,isinlar,sim,dugme,guc,yetmez} from './ui.js';import {muze,bul,sayi,kapat as muzeKapat} from './muze.js';import * as Ses from './ses.js';import {ben,L,yaz,yildizVer} from './kayit.js';
 /* arabalar. o: ölçek, ters: model geriye bakıyor, bin: sürücünün yeri [ileri, yukarı, boy], m: güç, t: tutuş, ym: ağırlık merkezi, d: devrilmeye direnç */
 const ARA=[
- {id:'red',ad:L('Kamyonet','Pick-up'),y:'arac/vehicle-truck-red',o:1.05,m:1,t:1,bin:[-.74,.86,.44]},
- {id:'jip',ad:L('Jip','Jeep'),y:'araba/suv-luxury',o:.98,m:1.04,t:1.08,bin:[-.2,1.05,.5],fiyat:20},
- {id:'traktor',ad:L('Traktör','Traktor'),y:'araba/tractor',o:1.24,m:.96,t:1.36,ym:.7,bin:[-.42,1.72,.5],fiyat:35},
- {id:'polis',ad:L('Polis','Polizei'),y:'araba/police',o:.93,m:1.14,t:1.05,bin:[-.62,.98,.48],fiyat:50},
- {id:'yellow',ad:L('Kepçe','Bagger'),y:'araba/tractor-shovel',o:1.16,m:1.08,t:1.3,ym:.68,bin:[-.55,1.52,.48],fiyat:50},
- {id:'ambulans',ad:L('Ambulans','Krankenwagen'),y:'araba/ambulance',o:.86,m:1.15,t:1.08,ym:.66,bin:[-.3,1.38,.46],fiyat:75},
- {id:'cop',ad:L('Çöp Kamyonu','Müllauto'),y:'araba/garbage-truck',o:.86,m:1.12,t:1.18,ym:.66,bin:[-.75,1.2,.5],fiyat:90},
- {id:'green',ad:L('Canavar','Monstertruck'),y:'araba/vehicle-monster-truck',o:3.3,ters:1,m:1.2,t:1.36,ym:.92,bin:[-.55,1.72,.5],fiyat:110},
- {id:'itfaiye',ad:L('İtfaiye','Feuerwehr'),y:'araba/firetruck',o:.86,m:1.24,t:1.14,ym:.66,bin:[-.35,1.32,.48],fiyat:135},
- {id:'motor',ad:'Motor',y:'arac/vehicle-motorcycle',o:1.05,m:1.05,t:.95,bin:[-.15,.92,.44],fiyat:160},
- {id:'yaris',ad:L('Yarışçı','Rennwagen'),y:'araba/race',o:1.12,m:1.38,t:1.12,ym:.56,bin:[-.12,.36,.44],fiyat:200},
- {id:'purple',ad:L('Roket','Rakete'),y:'araba/vehicle-drag-racer',o:2.25,ters:1,m:1.5,t:1.2,ym:.58,bin:[-.18,.5,.44],fiyat:240},
+ {id:'red',ad:L('Kamyonet','Pick-up'),y:'arac/vehicle-truck-red',o:1.36,m:1,t:1,bin:[-.98,.92,.5]},
+ {id:'jip',ad:L('Jip','Jeep'),y:'araba/suv-luxury',o:1.28,m:1.04,t:1.08,bin:[-.15,1.06,.5],fiyat:20},
+ {id:'traktor',ad:L('Traktör','Traktor'),y:'araba/tractor',o:1.24,m:.96,t:1.36,ym:.7,bin:[-.4,1.42,.5],fiyat:35},
+ {id:'polis',ad:L('Polis','Polizei'),y:'araba/police',o:1.34,m:1.14,t:1.05,bin:[-.46,.86,.5],fiyat:50},
+ {id:'yellow',ad:L('Kepçe','Bagger'),y:'araba/tractor-shovel',o:1.1,m:1.08,t:1.3,ym:.68,bin:[-.35,1.22,.48],fiyat:50},
+ {id:'ambulans',ad:L('Ambulans','Krankenwagen'),y:'araba/ambulance',o:1.33,m:1.15,t:1.08,ym:.66,bin:[-.45,1.32,.5],fiyat:75},
+ {id:'cop',ad:L('Çöp Kamyonu','Müllauto'),y:'araba/garbage-truck',o:1.22,m:1.12,t:1.18,ym:.66,bin:[-.5,1.24,.5],fiyat:90},
+ {id:'green',ad:L('Canavar','Monstertruck'),y:'araba/vehicle-monster-truck',o:1.3,m:1.2,t:1.36,ym:.92,bin:[-.86,1.22,.5],fiyat:110},
+ {id:'itfaiye',ad:L('İtfaiye','Feuerwehr'),y:'araba/firetruck',o:1.24,m:1.24,t:1.14,ym:.66,bin:[.55,1.12,.5],fiyat:135},
+ {id:'motor',ad:'Motor',y:'arac/vehicle-motorcycle',o:1.25,m:1.05,t:.95,bin:[-.4,.84,.5],fiyat:160},
+ {id:'yaris',ad:L('Yarışçı','Rennwagen'),y:'araba/race',o:1.25,m:1.38,t:1.12,ym:.56,bin:[-.05,.46,.46],fiyat:200},
+ {id:'purple',ad:L('Roket','Rakete'),y:'araba/vehicle-drag-racer',o:1.14,m:1.5,t:1.2,ym:.58,bin:[-.02,.4,.46],fiyat:240},
 ].map(a=>({ym:.62,...a,acik:guc([['lightning',(a.m-.8)/.7],['tire',(a.t-.75)/.6]])}));
 const DUN=[{id:'cayir',sm:'tree',rk:['#c8ff7a','#2fae3c'],ad:L('Çayır','Wiese'),h:'orman',g:9.8,mu:1.15,ag:['Tree_1_A','Tree_1_B','Tree_2_B','Tree_3_B','Bush_1_C','Bush_2_C','Rock_1_D','Grass_1_C','Grass_2_C'],ren:0xe2ffb4,top:'grass'},{id:'kar',sm:'snowflake',rk:['#e8f8ff','#4aa0f0'],ad:L('Karlı Dağ','Schneeberg'),h:'kar',g:9.8,mu:.72,ag:['Tree_4_A','Tree_4_B','Tree_4_C','Rock_1_D','Rock_2_C'],ren:0xc4d4ea,top:null,fiyat:60,yag:1},{id:'aksam',sm:'sun-horizon',rk:['#ffd07a','#f0602a'],ad:L('Gün Batımı','Abendrot'),h:'aksam',g:9.8,mu:1.05,ag:['Tree_Bare_1_A','Tree_Bare_2_A','Rock_1_J','Rock_1_D','Rock_3_J','Grass_2_A'],ren:0xe8b070,top:'path',fiyat:120},{id:'ay',sm:'planet',rk:['#c8b0ff','#4a35a8'],ad:L('Ay','Mond'),h:'ay',g:3.6,mu:.95,ag:['Rock_1_D','Rock_3_J','Rock_2_C','Rock_3_E'],ren:0xaab0c0,top:'path',fiyat:200}];
 let temizle=[];

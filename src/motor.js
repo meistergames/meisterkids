@@ -30,20 +30,24 @@ export function isle(m,{bend=true,rim=1,gece=0}={}){
  const k='mk'+bend+rim+gece+(m.userData.ek||'');m.customProgramCacheKey=()=>k;return m}
 
 /* ---------- model paketleri ---------- */
+/* arabalar, ağaçlar, bulut ve altın hazır kutu model değil: araba_motor.js ve doga_motor.js üretir, pakete aynı adla konur */
+const URET={araba:['firetruck','tractor','tractor-shovel','race','police','ambulance','garbage-truck','suv-luxury','vehicle-monster-truck','vehicle-drag-racer'],arac:['vehicle-truck-red','vehicle-truck-green','vehicle-truck-yellow','vehicle-truck-purple','vehicle-motorcycle','cloud','coin'],sehir:['car_taxi','car_police','car_sedan','car_hatchback','car_stationwagon'],orman:null};
+async function uret(n,g){if(!(n in URET))return;const[A,D]=await Promise.all([import('./araba_motor.js'),import('./doga_motor.js')]),d=new Set(D.ADLAR);for(const a of URET[n]||D.ADLAR.filter(a=>/_/.test(a)).map(a=>a+'_Color1')){const y=a.replace('_Color1','');Object.defineProperty(g.ad,a,{configurable:true,enumerable:true,get(){const k=d.has(y)?D.doga(y,m=>isle(m,{})):A.arac(a,m=>isle(m,{}));k.updateMatrixWorld(true);return k}})}}
 const yuk=new GLTFLoader(),paket={},parca={};
 export const P=n=>paket[n];
-export async function getir(...ad){await Promise.all(ad.map(n=>paket[n]||(paket[n]=0,yuk.loadAsync('mdl/'+n+'.glb').then(g=>{
+export async function getir(...ad){if(ad.includes('hayvan')){ad=ad.filter(a=>a!=='hayvan');HM??=await import('./hayvan_model.js');await HM.hayvanYukle()}await Promise.all(ad.map(n=>paket[n]||(paket[n]=0,(['orman','araba','arac'].includes(n)?Promise.resolve({scene:new T.Group(),animations:[]}):yuk.loadAsync('mdl/'+n+'.glb')).then(async g=>{
  g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.envMapIntensity=.55;if(m.map)m.map.anisotropy=4;m.metalness=Math.min(m.metalness,.1);m.roughness=Math.max(m.roughness,.45);isle(m,{gece:n==='sehir'?1:0})})}});
- g.scene.updateMatrixWorld(true);g.ad={};g.scene.children.forEach(c=>g.ad[c.name.replace(/[\s.]/g,'_')]=c);paket[n]=g}).catch(e=>{delete paket[n];throw e}))));
+ g.scene.updateMatrixWorld(true);g.ad={};g.scene.children.forEach(c=>g.ad[c.name.replace(/[\s.]/g,'_')]=c);await uret(n,g);paket[n]=g}).catch(e=>{delete paket[n];throw e}))));
  while(ad.some(n=>!paket[n]))await new Promise(r=>setTimeout(r,30))}
 const bul=y=>{const[p,n]=y.split('/'),g=paket[p]?.ad[n];if(!g)throw Error('model yok: '+y);return g};
 /* hareketli parçaları olan kopya (araba, hayvan) */
-export const model=(y,s=1)=>{const g=bul(y).clone(true);g.position.set(0,0,0);const o=new T.Group();o.add(g);o.scale.setScalar(s);return o};
+export const model=(y,s=1)=>{if(y.startsWith('hayvan/animal-'))return HM.duran(y.slice(14),s);const g=bul(y).clone(true);g.position.set(0,0,0);const o=new T.Group();o.add(g);o.scale.setScalar(s);return o};
 /* tek parça geometri: çok sayıda çizilen eşyalar için */
 export function tek(y){if(parca[y])return parca[y];const g=bul(y),inv=g.matrixWorld.clone().invert(),by=new Map();
  g.traverse(o=>{if(!o.isMesh)return;let q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone(),n=new T.BufferGeometry();
-  for(const k of['position','normal','uv',...(o.material.vertexColors?['color']:[])]){const a=q.attributes[k];if(!a)continue;const f=new Float32Array(a.count*a.itemSize);for(let i=0;i<a.count;i++)for(let c=0;c<a.itemSize;c++)f[i*a.itemSize+c]=a.getComponent(i,c);n.setAttribute(k,new T.BufferAttribute(f,a.itemSize))}
+  for(const k of['position','normal','uv',...(o.material.vertexColors?['color']:[]),...(q.attributes.w?['w']:[])]){const a=q.attributes[k];if(!a)continue;const f=new Float32Array(a.count*a.itemSize);for(let i=0;i<a.count;i++)for(let c=0;c<a.itemSize;c++)f[i*a.itemSize+c]=a.getComponent(i,c);n.setAttribute(k,new T.BufferAttribute(f,a.itemSize))}
   n.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));by.has(o.material)?by.get(o.material).push(n):by.set(o.material,[n])});
+ /* parçaların nitelikleri aynı olsun (araba boyası 'w', renkler) */{const hp=[...by.values()].flat();for(const[k,z,d]of[['color',3,1],['w',1,-1]])if(hp.some(g=>g.attributes[k]))hp.forEach(g=>{if(!g.attributes[k])g.setAttribute(k,new T.BufferAttribute(new Float32Array(g.attributes.position.count*z).fill(d),z))})}
  const ge=[],ma=[];for(const[m,l]of by){ge.push(l.length>1?mergeGeometries(l):l[0]);ma.push(m)}
  const geo=ge.length>1?mergeGeometries(ge,true):ge[0];geo.computeBoundingSphere();geo.computeBoundingBox();return parca[y]={geo,mat:ma.length>1?ma:ma[0]}}
 export const esya=(y,s=1)=>{const p=tek(y),m=new T.Mesh(p.geo,p.mat);m.castShadow=m.receiveShadow=true;Array.isArray(s)?m.scale.set(...s):m.scale.setScalar(s);return m};
@@ -51,8 +55,7 @@ export function coklu(y,l,golge=true){const p=tek(y),m=new T.InstancedMesh(p.geo
 /* iskeletli karakter */
 export function karakter(n,s=1){const g=paket[n],o=new T.Group(),k=skClone(g.scene);o.add(k);k.scale.multiplyScalar(s);k.traverse(q=>{if(q.isMesh)q.frustumCulled=false});const mx=new T.AnimationMixer(k),an={};g.animations.forEach(a=>an[a.name]=mx.clipAction(a));let su=null;
  return{o,k,mx,an,oyna(a,{gec=.16,hiz=1,bir=false}={}){const y=an[a];if(!y)return;y.timeScale=hiz;if(su===y&&!bir)return;y.reset();y.setLoop(bir?T.LoopOnce:T.LoopRepeat);y.clampWhenFinished=bir;y.fadeIn(gec).play();if(su&&su!==y)su.fadeOut(gec);su=y}}}
-export function hayvan(n,s=1){const o=model('hayvan/animal-'+n,s),mx=new T.AnimationMixer(o),an={};paket.hayvan.animations.forEach(a=>{const[h,k]=a.name.split('|');if(h==='animal-'+n)an[k]=mx.clipAction(a)});let su=null;
- return{o,mx,ad:n,oyna(a,bir=false){const y=an[a];if(!y||su===y&&!bir)return;y.reset();y.setLoop(bir?T.LoopOnce:T.LoopRepeat);y.clampWhenFinished=false;y.fadeIn(.15).play();if(su&&su!==y)su.fadeOut(.15);su=y}}}
+let HM=null;export const hayvan=(n,s=1)=>HM.canli(n,s);
 
 const tx=new T.TextureLoader(),txs={},bekD=[];
 /* istenen dokular inene kadar bekler (en çok 5 sn), yoksa ilk karede zemin siyah görünür */
