@@ -44,6 +44,8 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 - Araba: `src/araba_motor.js` (kavisli gövde, cam, jant, far; yeni tip `carGeo` içine bir blok, `FILO` listesine bir satır).
 - Hayvan: `tools/hayvan_heykel.py` (H sözlüğüne bir satır) → `tools/hayvan_paketle.mjs` → `mdl/hayvanlar.bin`; canlandırma `src/hayvan_model.js`.
 - Ağaç, çalı, ot, kaya, bulut, altın: `src/doga_motor.js` (`YAP` listesi).
+- Bina, tren, engel, armağan, yiyecek, ev eşyası: `src/esya_motor.js` (`YAP` listesine bir satır).
+- Kahraman: `tools/kahraman_heykel.py` → `tools/hayvan_paketle.mjs` → `mdl/kahramanlar.bin`; yüz ve malzeme `src/kahraman_model.js`, hareketler `mdl/kr_iskelet.glb`.
 - Oyunlar adları eskisi gibi kullanır (`esya('orman/Tree_1_A_Color1')`, `model('araba/police')`, `hayvan('fox')`); üretimi `motor.js` yapar.
 
 ## Ekran kuralları

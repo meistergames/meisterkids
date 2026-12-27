@@ -2,14 +2,13 @@
 
 | Ne | Kaynak | Lisans |
 |---|---|---|
-| Şehir binaları, parkur, bayram, yemek, ev modelleri; Gezgin, Dağcı, Şövalye, Büyücü | KayKit, Kay Lousberg (kaylousberg.com) | CC0 |
-| Banyo eşyaları, ses efektleri | Kenney (kenney.nl) | CC0 |
+| Binalar, tren, engeller, armağanlar, yiyecekler, ev ve banyo eşyaları, gömüler (`src/esya_motor.js`); Şövalye, Büyücü, Dağcı, Gezgin (`tools/kahraman_heykel.py`) | Bu proje için üretildi | Meister Games |
+| Dört kahramanın hareketleri ve iskeleti; toplar, çan, baston şeker, kurabiye, süt, zencefilli ev | KayKit, Kay Lousberg (kaylousberg.com) | CC0 |
+| Ses efektleri | Kenney (kenney.nl) | CC0 |
 | Kayma sesi | Landeplage | CC0 |
 | Sofia ve Robo (Gobot) karakterleri | GDQuest, github.com/gdquest-demos/godot-4-3D-Characters | CC BY 4.0, dosyalar küçültüldü |
 | Çim, ahşap, taş, duvar, fayans dokuları, lastik ördek | Poly Haven (polyhaven.com) | CC0 |
-| Top, gemi enkazı, uzay mekiği, uzaylı, meteor | Kenney (kenney.nl) | CC0 |
-| Külçe, mücevher, sandık, kalkan, kemik (Resource Bits, Dungeon, Halloween) | KayKit, Kay Lousberg | CC0 |
-| Vazo, kadeh, anahtar, kazma (Fantasy Props) | Quaternius (quaternius.com) | CC0 |
+| Vazo, anahtar, kazma (Fantasy Props) | Quaternius (quaternius.com) | CC0 |
 | Dinozor iskeletleri, ammonit, balık fosili, mamut, yumurtalar | Bu proje için modellendi (`tools/fosil_heykel.py`) | Meister Games |
 | Satranç taşları ("A Beautiful Game", biçimi sadeleştirildi, dokusu ve gözleri bu projenin) | © 2020 ASWF, MaterialX Project; glTF: Khronos Group / Ed Mackey (github.com/KhronosGroup/glTF-Sample-Assets) | CC BY 4.0 |
 | Moda bebeğinin kolları, bacakları ve kıyafet yüzeyi (`tools/bebek_uret.py` ile sadeleştirildi) | MakeHuman Community (temel ağ) | CC0 |

@@ -1,0 +1,21 @@
+/* ---------- KAHRAMANLAR: şövalye, büyücü, dağcı, gezgin. tools/kahraman_heykel.py ile heykellendi (mdl/kahramanlar.bin).
+   Hareketler mdl/kr_iskelet.glb (KayKit iskeleti, CC0) içinden gelir; yüz burada eklenir. */
+import {T,isle} from './motor.js';import {clone} from '../lib/SkeletonUtils.js';import {paketYukle,geoOku,goz} from './hayvan_model.js';
+const veri={},KEM=['root','hips','spine','chest','upperarml','lowerarml','wristl','handl','handslotl','upperarmr','lowerarmr','wristr','handr','handslotr','head','upperlegl','lowerlegl','footl','toesl','upperlegr','lowerlegr','footr','toesr'];
+const Y={sovalye:{goz:'#3a7fd0',ten:0xf2bd96,kas:0x6a3414,ag:.075},buyucu:{goz:'#7a3fd0',ten:0xe8b08a,kas:0x2a1c40,ag:.09},dagci:{goz:'#7a4a1c',ten:0xe2a47c,kas:0x4a2814,ag:.1},gezgin:{goz:'#3aa04a',ten:0xf6c8a6,kas:0xa8401a,ag:.085}};
+/* kumaş, deri ve metal tek malzemede: 'tuy' baytı metal oranı */
+let ma;const mal=()=>{if(ma)return ma;const m=new T.MeshPhysicalMaterial({roughness:.62,metalness:1,envMapIntensity:.85,sheen:.25,sheenRoughness:.6,sheenColor:0xffffff});m.userData.ek='kah';
+ m.onBeforeCompile=s=>{s.vertexShader='attribute vec3 renk;attribute float tuy;varying vec3 vRe,vPo;varying float vMe;\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position;vRe=renk;vPo=position;vMe=tuy;');
+  s.fragmentShader='varying vec3 vRe,vPo;varying float vMe;\n'+s.fragmentShader.replace('#include <color_fragment>','vec3 re=max(vRe,vec3(0.));float yil=step(abs(vMe-.5),.04)*step(re.g*1.8,re.b);if(yil>.5){float ya=atan(vPo.x,vPo.z),sr=floor(vPo.y/.17),say=vPo.y>1.4?max(3.,9.-(vPo.y-2.)*7.):9.;say=floor(say);vec2 hc=vec2(fract(ya/6.2832*say+sr*.5)-.5,fract(vPo.y/.17)-.5)*vec2(6.2832/say*length(vPo.xz)/.17,1.);float th=atan(hc.x,hc.y)+sr*1.7,rr=.2*(1.+.42*cos(5.*th));float yd=smoothstep(.02,-.02,length(hc)-rr);re=mix(re,vec3(1.,.84,.36),yd);}float ip=sin(vPo.x*150.)*sin(vPo.y*150.)*sin(vPo.z*150.);diffuseColor.rgb=pow(re,vec3(2.15))*(1.+.05*ip*(1.-vMe));')
+   .replace('#include <roughnessmap_fragment>','float mt_=abs(vMe-.5)<.04?0.:max(vMe,0.);float roughnessFactor=mix(.66,.26,mt_);').replace('#include <metalnessmap_fragment>','float metalnessFactor=mt_*.72;')};return ma=isle(m,{rim:.7})};
+const G={g:new T.SphereGeometry(.1,26,18).scale(1,1.12,.62),k:new T.SphereGeometry(.107,24,12,0,6.3,0,1.45).scale(1,1.12,.68),p:new T.SphereGeometry(.02,10,8),q:new T.SphereGeometry(.009,8,6)},ak=new T.MeshBasicMaterial({color:0xffffff});
+const boru=(l,r,uc=1)=>{const n=16,g=new T.TubeGeometry(new T.CatmullRomCurve3(l.map(v=>new T.Vector3(...v))),n,r,8),p=g.attributes.position;for(let i=0;i<=n;i++){const k=1-(1-Math.sin(Math.PI*(.12+.76*i/n)))*uc,c=[0,0,0];for(let j=0;j<9;j++)for(let a=0;a<3;a++)c[a]+=p.array[(i*9+j)*3+a]/9;for(let j=0;j<9;j++)for(let a=0;a<3;a++){const q=(i*9+j)*3+a;p.array[q]=c[a]+(p.array[q]-c[a])*k}}g.computeVertexNormals();return g};
+export async function kahramanPaket(n,isk){if(!veri.sovalye)await paketYukle('kahramanlar',veri);const g=isk,sc=clone(g.scene),b={};sc.updateMatrixWorld(true);sc.traverse(o=>b[o.name.replace(/[\s.]/g,'')]=o);
+ const kem=KEM.map(k=>b[k]),sk=new T.Skeleton(kem),m=new T.SkinnedMesh(geoOku(veri[n]),mal());m.name='Beden';m.castShadow=m.receiveShadow=true;const kok=b.root.parent;kok.add(m);kok.updateMatrixWorld(true);m.bind(sk,m.matrixWorld.clone());
+ const kf=b.head,hy=kf.getWorldPosition(new T.Vector3()).y,y=Y[n],d=(c,r=.6)=>isle(new T.MeshStandardMaterial({color:c,roughness:r,envMapIntensity:.5}),{rim:.4}),e=(ge,mt,x=0,yy=0,z=0,p=kf)=>{const q=new T.Mesh(ge,mt);q.position.set(x,yy,z);p.add(q);return q};
+ if(veri[n+'_sapka']){const h=e(geoOku(veri[n+'_sapka']),mal(),0,-hy+(n==='buyucu'?.075:0),0);h.name='Hat';h.castShadow=true}
+ const ten=d(y.ten,.55),kas=d(y.kas,.8),ag=d(0x7a2a1c,.7);
+ for(const s of[-1,1]){const p=new T.Group();p.position.set(s*.165,1.675-hy,.362);p.rotation.y=s*.24;kf.add(p);e(G.g,goz(y.goz),0,0,0,p);e(G.p,ak,-.03*1-.004,.042,.058,p);e(G.q,ak,.03,-.03,.061,p);const k=e(G.k,ten,0,0,0,p);k.name='kapak';k.rotation.x=-.95;
+  e(boru([[s*.075,1.83,.415],[s*.16,1.865,.40],[s*.26,1.825,.345]],.021),kas,0,-hy)}
+ const w=y.ag;e(boru([[-w,1.515,.395],[-w*.5,1.49,.415],[0,1.482,.42],[w*.5,1.49,.415],[w,1.515,.395]],.013),ag,0,-hy);
+ return{hazir:1,scene:sc,animations:g.animations}}
