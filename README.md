@@ -12,7 +12,8 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 | `src/tepe.js` | Tepe Tırmanışı: fizikli araba, 4 dünya, 5 araç |
 | `src/tom.js`, `src/tomkedi.js` | Tom Kedi: 5 oda (salon, mutfak, banyo, bahçe, yatak), konuşma tekrarı. Tüylü modelin kendisi `tomkedi.js` |
 | `src/yapboz.js` | Resimli Bulmaca: 6, 12, 24, 40 parça |
-| `src/say.js`, `src/tren.js`, `src/balon.js` | Sayı oyunları, soruluk tur iskeleti `src/sinif.js` |
+| `src/say.js`, `src/tren.js` | Say Say (11 konu) ve Sayı Treni (10 konu): konu yolu, konu başına 4 kısa ders, 8 alıştırma türü. Ortak iskelet `src/ders.js`; yeni konu `K` listesine bir satır. 3D sahne açmazlar, resimler `img/d` (`tools/ders_resim.py`) |
+| `src/balon.js` | Balon Patlat |
 | `src/satranc.js`, `satranc_tas.js`, `satranc_kural.js`, `satranc_veri.js` | Satranç: ekran, taşlar, kurallar + yapay zekâ, bulmacalar (`tools/satranc_uret.mjs` üretir ve doğrular). Anlatım her dilde Almanca. Taşlar klasik siluet + kontur; boş yerden sürükle = döndür, iki parmak = yakınlaş, çift dokun = ilk görünüm |
 | `src/bebek.js`, `bebek_model.js`, `bebek_yuz.js`, `bebek_dolap.js` | Moda bebeği. Yeni elbise, saç rengi, ayakkabı, takı: `bebek_dolap.js` içine bir satır; saç modeli: `bebek_model.js` `SAC` |
 | `src/hafiza.js` | Eşini Bul |
@@ -34,7 +35,7 @@ Oynama linki: https://meistergames.github.io/meisterkids/
 
 ## Yeni oyun eklemek
 
-1. `src/<id>.js`: `baslat()` ve `bitir()` dışa açar. Hazır parçalar `motor.js`, `ui.js`, `ses.js` içinde; soruluk turlar için `sinif.js`.
+1. `src/<id>.js`: `baslat()` ve `bitir()` dışa açar. Hazır parçalar `motor.js`, `ui.js`, `ses.js` içinde; ders biçimindeki oyunlar için `ders.js`.
 2. `src/evsahne.js` içindeki `ADA`: oyunun ana ekrandaki canlı adası.
 3. `img/i-<id>.webp`: kesme simge. `tools/simge_oyun.js` gerçek modelden üretir.
 4. `src/oyunlar.js`: listeye bir satır, `grup` alanı `eglence` ya da `ogren`.
